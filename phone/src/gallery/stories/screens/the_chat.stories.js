@@ -84,7 +84,7 @@ const opens_the_conversation_of = async (hand, name) => {
     gesture.click();
     await hand.until(() => row?.querySelector('.the-chat[data-where="on_the_whole_screen"]:not([data-state="reading"])') !== null);
 };
-/** Her contacts: the line of each chat, theirs with how many to read, hers in each stage, one with no message. */
+/** Her contacts: the line of each chat, theirs with how many to read, hers in each stage, one with no message, one long (cut at the row's end, never past it). */
 export const her_contacts_with_their_chats = {
     render: () => {
         const stages = [
@@ -109,6 +109,12 @@ export const her_contacts_with_their_chats = {
             ],
             ['L_i', 'Ivo', 'Hai visto la partita?', { stage: 'held' }],
             ['L_l', 'Luca', 'Ok, a domani', { stage: 'put_aside' }],
+            [
+                'L_n',
+                'Nora',
+                'Cumino è software libero, un prototipo usato da una piccola comunità di prova: questo messaggio è lungo apposta, e la sua riga non esce dal riquadro.',
+                { stage: 'delivered', at: minutes_after_ten(-60) },
+            ],
         ];
         return the_chat({
             contacts: [
