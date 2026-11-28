@@ -21,6 +21,7 @@ import * as slot from "./stories/slot.stories.js";
 import * as the_app from "./stories/screens/the_app.stories.js";
 import * as the_first_face from "./stories/screens/the_first_face.stories.js";
 import * as the_server from "./stories/screens/the_server.stories.js";
+import * as the_theme from "./stories/screens/the_theme.stories.js";
 import * as the_introduction from "./stories/screens/the_introduction.stories.js";
 import * as my_contacts from "./stories/screens/my_contacts.stories.js";
 import * as a_contact from "./stories/screens/a_contact.stories.js";
@@ -49,6 +50,7 @@ const the_screens = [
     an_extension,
     a_page,
     what_happened,
+    the_theme,
     the_strip,
 ];
 export const the_files = [

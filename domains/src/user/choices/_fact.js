@@ -17,3 +17,15 @@ export const the_active_face_has_been_changed = fact.the_active_face_has_been_ch
  * @see {@link fact.the_active_face_has_been_changed_again}
  */
 export const the_active_face_has_been_changed_again = fact.the_active_face_has_been_changed_again.brand();
+/**
+ * The theme has been chosen: the app is drawn in it from now on (USR-10).
+ *
+ * @see {@link fact.the_theme_has_been_chosen}
+ */
+export const the_theme_has_been_chosen = fact.the_theme_has_been_chosen.brand();
+/**
+ * The theme has been chosen again as the one it is: nothing changes (DOM-6).
+ *
+ * @see {@link fact.the_theme_has_been_chosen_again}
+ */
+export const the_theme_has_been_chosen_again = fact.the_theme_has_been_chosen_again.brand();

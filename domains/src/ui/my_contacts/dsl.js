@@ -2,7 +2,7 @@
 // and chooses where to go; she is told when something happened; each row
 // holds the slots of the extensions offered to its bond (MSG-15).
 import { _ui } from "./_scope_dsl.js";
-/** The menu, in its order: the two handshakes, the extensions, what happened, the introduction and the server (both read again, UI-5, UI-6). */
+/** The menu, in its order: the two handshakes, the extensions, what happened, the introduction and the server (both read again, UI-5, UI-6), the theme (USR-10). */
 const the_menu = [
     'the_handshake_in_person',
     'the_handshake_at_a_distance',
@@ -10,6 +10,7 @@ const the_menu = [
     'what_happened',
     'the_introduction',
     'the_server',
+    'the_theme',
 ];
 /** The screen of an entry of the menu: the introduction read again (UI-6). */
 const the_screen_of = (entry) => entry === 'the_introduction' ? { screen: entry, read: 'again' } : { screen: entry };

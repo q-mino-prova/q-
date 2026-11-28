@@ -22,3 +22,21 @@ export const change_face = command.change_face;
  * @see {@link command.change_face}
  */
 export const change_face_input = command.change_face.input;
+/**
+ * This theme is not the one she chose: none is chosen, or another.
+ *
+ * @see {@link command.another_theme}
+ */
+export const another_theme = command.another_theme;
+/**
+ * Anna chooses Lavagna, the dark theme, whatever her phone's; later as the phone's again. The same theme again changes nothing.
+ *
+ * @see {@link command.choose_a_theme}
+ */
+export const choose_a_theme = command.choose_a_theme;
+/**
+ * The input of `choose_a_theme`, declared inline.
+ *
+ * @see {@link command.choose_a_theme}
+ */
+export const choose_a_theme_input = command.choose_a_theme.input;

@@ -1,5 +1,5 @@
 import { jsx as _jsx } from "preact/jsx-runtime";
-import { scan_with_a_camera, the_camera, the_device_s_clock, the_device_s_zone, the_ticket_in_a_link, the_time_that_passes, ids_drawn_at_random, } from '@q-mino/adapters-web';
+import { scan_with_a_camera, the_camera, the_device_s_clock, the_device_s_zone, the_ticket_in_a_link, the_theme_on_the_page, the_time_that_passes, ids_drawn_at_random, } from '@q-mino/adapters-web';
 import { TheScreens } from '@q-mino/adapters-web/screens';
 import * as ui_value from '@q-mino/domains/ui/_value.ts';
 import messaging_manifest from '@q-mino/messaging/manifest.json' with { type: 'json' };
@@ -101,6 +101,8 @@ render(_jsx(App, { starts: starts, reopens: () => {
         the_parts: the_parts_carried(configuration.extensions), 
         // The page's session history, where the way is written (WEB-25): `window`, as it is (WEB-5).
         the_history: window, 
+        // The page wears the theme she chose (WEB-32): its document and its local storage, as they are (WEB-5).
+        wears_the_theme: the_theme_on_the_page({ document, storage: () => localStorage }), 
         // A link followed while the app is open, read as the one it opened with (WEB-1, WEB-25).
         the_link_in: (address) => the_link_of(the_ticket_in_a_link(address)), ...with_the_link, ...with_the_public_configuration, ...(clears_the_data_and_starts_again === undefined
             ? {}

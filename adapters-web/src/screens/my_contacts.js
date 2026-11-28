@@ -18,6 +18,7 @@ const the_glyph_of = {
     what_happened: 'history',
     the_introduction: 'book_open',
     the_server: 'info',
+    the_theme: 'sun_moon',
 };
 export const MyContacts = (props) => {
     const app = the_app();

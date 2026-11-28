@@ -11,6 +11,7 @@ import { the_handshake_at_a_distance } from "./the_handshake_at_a_distance.js";
 import { the_handshake_in_person } from "./the_handshake_in_person.js";
 import { the_introduction } from "./the_introduction.js";
 import { the_server } from "./the_server.js";
+import { the_theme } from "./the_theme.js";
 import { views } from "./views.js";
 import { what_happened } from "./what_happened.js";
 // The words of the screens in Italian, the first language (Alessandro, 22 Nov
@@ -29,6 +30,7 @@ export const screens = {
     a_page,
     what_happened,
     the_server,
+    the_theme,
     the_introduction,
     views,
     extensions,

@@ -16,3 +16,15 @@ export const the_active_face = query.the_active_face;
  * @see {@link query.the_active_face}
  */
 export const the_active_face_input = query.the_active_face.input;
+/**
+ * The theme she chose, if she chose one: none, the app is drawn as the phone's (USR-10).
+ *
+ * @see {@link query.the_theme}
+ */
+export const the_theme = query.the_theme;
+/**
+ * The input of `the_theme`, declared inline.
+ *
+ * @see {@link query.the_theme}
+ */
+export const the_theme_input = query.the_theme.input;

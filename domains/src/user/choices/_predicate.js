@@ -11,3 +11,9 @@ import * as predicate from "./predicate.js";
  * @see {@link predicate.this_face_is_the_active_one}
  */
 export const this_face_is_the_active_one = predicate.this_face_is_the_active_one.brand();
+/**
+ * This theme is the one she chose (none chosen, none is).
+ *
+ * @see {@link predicate.this_theme_is_the_chosen_one}
+ */
+export const this_theme_is_the_chosen_one = predicate.this_theme_is_the_chosen_one.brand();

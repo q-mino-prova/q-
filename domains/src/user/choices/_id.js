@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import * as id from "./id.js";
 /**
- * A choice of hers, by what it chooses: in stage 1 the active face only.
+ * A choice of hers, by what it chooses: the active face; since the MVP, the theme (USR-10).
  *
  * @see {@link id.choice}
  */

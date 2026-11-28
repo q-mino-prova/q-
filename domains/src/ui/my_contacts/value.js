@@ -14,6 +14,7 @@ export const an_entry = z.enum([
     'what_happened',
     'the_introduction',
     'the_server',
+    'the_theme',
 ]);
 /** The screen's state: the menu open or closed. */
 export const the_state = z.strictObject({ menu: z.enum(['closed', 'open']) });

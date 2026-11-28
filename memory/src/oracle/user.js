@@ -12,11 +12,11 @@ import { activity_card } from '@q-mino/domains/user/activities/_value.ts';
 import { the_activity_is_in_progress } from '@q-mino/domains/user/activities/_dsl.ts';
 import { an_activity, ask_for_an_activity, end_an_activity, the_activities_in_progress, } from '@q-mino/domains/user/activities/_usecase.ts';
 import { a_draft as a_draft_use_case, drop_a_draft, keep_a_draft, } from '@q-mino/domains/user/drafts/_usecase.ts';
-import { change_face, the_active_face as the_active_face_use_case, } from '@q-mino/domains/user/choices/_usecase.ts';
+import { change_face, choose_a_theme, the_active_face as the_active_face_use_case, the_theme as the_theme_use_case, } from '@q-mino/domains/user/choices/_usecase.ts';
 import { after, algebra, execute, page, read, recorded, selection_operators, } from "./interpreter.js";
-/** A user who asked nothing yet: no activity, no draft, no face chosen. */
+/** A user who asked nothing yet: no activity, no draft, no face chosen, no theme. */
 export const nothing_asked = {
-    user: { activities: new Map(), drafts: new Map(), active_face: undefined },
+    user: { activities: new Map(), drafts: new Map(), active_face: undefined, theme: undefined },
 };
 /** The offices after a change of their record. */
 const with_the_user = (change) => (state) => ({
@@ -107,14 +107,32 @@ export const drafts_writes = {
     }),
     'user/drafts/fact/a_draft_has_been_dropped_again': () => nothing,
 };
-// The choices (USR-6).
+// The choices (USR-6, USR-10).
 export const choices_fragments = {
     'user/choices/predicate/this_face_is_the_active_one': (p) => (state) => state.user.active_face?.face === p.face,
+    'user/choices/predicate/this_theme_is_the_chosen_one': (p) => (state) => state.user.theme?.theme === p.theme,
 };
 export const choice_selection = {
     ...selection_operators(),
     predicate: {
         'user/choices/selection/choice/the_choice_is_this_one': (p) => () => (choice) => choice.choice === p.choice,
+    },
+};
+/** The theme's candidates are of their own kind: its read has its own selection, as its own ports. */
+export const theme_selection = {
+    ...selection_operators(),
+    predicate: {
+        'user/choices/selection/choice/the_choice_is_this_one': (p) => () => (choice) => choice.choice === p.choice,
+    },
+};
+export const theme_sources = {
+    the_theme: {
+        from: (state) => (state.user.theme === undefined ? [] : [state.user.theme]),
+        fields: {
+            choice: () => (choice) => choice.choice,
+            theme: () => (choice) => choice.theme,
+            since: () => (choice) => choice.since,
+        },
     },
 };
 export const choice_sources = {
@@ -130,6 +148,8 @@ export const choice_sources = {
 export const choices_writes = {
     'user/choices/fact/the_active_face_has_been_changed': ({ active_face }) => with_the_user(() => ({ active_face })),
     'user/choices/fact/the_active_face_has_been_changed_again': () => nothing,
+    'user/choices/fact/the_theme_has_been_chosen': ({ the_theme }) => with_the_user(() => ({ theme: the_theme })),
+    'user/choices/fact/the_theme_has_been_chosen_again': () => nothing,
 };
 /** The command use cases of `activities`: the screens' (`ask_for_an_activity`) and the executor's return (`end_an_activity`, DOM-14). */
 export const activities_command_use_cases = { ask_for_an_activity, end_an_activity };
@@ -184,7 +204,7 @@ export const user_ports = (cell) => (versions) => {
         ...zz.command_use_case_ports({
             registry: choices_registry,
             versions,
-            use_cases: { change_face },
+            use_cases: { change_face, choose_a_theme },
         })({
             algebra: algebra(choices_fragments),
             write: choices_writes,
@@ -197,6 +217,17 @@ export const user_ports = (cell) => (versions) => {
         })({
             algebra: { ...choice_selection, after },
             sources: choice_sources,
+            read: read(cell),
+            page: page(cell),
+            streams: {},
+        }),
+        ...zz.read_use_case_ports({
+            registry: choices_registry,
+            versions,
+            use_cases: { the_theme: the_theme_use_case },
+        })({
+            algebra: { ...theme_selection, after },
+            sources: theme_sources,
             read: read(cell),
             page: page(cell),
             streams: {},

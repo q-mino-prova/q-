@@ -86,11 +86,15 @@ export const a_node_of_test = (at_the_start = {}, answers_the_parts = greetings_
             case 'to_change_face':
                 held = { ...held, the_active_face: what.face };
                 return;
+            case 'to_choose_a_theme':
+                held = { ...held, the_theme: what.theme };
+                return;
         }
     };
     const node = {
         her_faces: () => Promise.resolve(held.faces),
         the_active_face: () => Promise.resolve(held.the_active_face),
+        the_theme: () => Promise.resolve(held.the_theme),
         her_contacts: () => Promise.resolve(held.contacts),
         a_contact: (bond) => Promise.resolve(held.cards.find((card) => card.bond === bond)),
         her_ticket: (bond) => Promise.resolve(held.tickets.find((ticket) => ticket.ready.bond === bond)),

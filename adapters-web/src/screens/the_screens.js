@@ -26,6 +26,7 @@ import { TheHandshakeAtADistance } from "./the_handshake_at_a_distance.js";
 import { TheHandshakeInPerson } from "./the_handshake_in_person.js";
 import { TheIntroduction } from "./the_introduction.js";
 import { TheServer } from "./the_server.js";
+import { TheTheme } from "./the_theme.js";
 import { WhatHappened } from "./what_happened.js";
 /** No part carried: every slot and page drawn as the app's fault (WEB-23). */
 const no_part = () => ({ part: 'not_carried' });
@@ -231,6 +232,23 @@ export const TheScreens = (props) => {
             });
         });
     }, []);
+    // The theme the page wears (WEB-32), read again at each change of her
+    // node; only the last read started is worn; a read that fails changes
+    // nothing (the screens tell their own faults).
+    useEffect(() => {
+        const wears = props.wears_the_theme;
+        if (wears === undefined)
+            return;
+        let latest = 0;
+        return root.changes.subscribe(() => {
+            latest += 1;
+            const this_read = latest;
+            props.node.the_theme().then((theme) => {
+                if (this_read === latest)
+                    wears(theme);
+            }, () => undefined);
+        });
+    }, []);
     useEffect(() => {
         root.the_link.value = props.a_link;
         const stops = props.node.when_it_changes(root.changed);
@@ -269,6 +287,8 @@ export const TheScreens = (props) => {
                         : { its_public_configuration: props.the_relay_s_public_configuration }) }));
             case 'the_introduction':
                 return _jsx(TheIntroduction, { texts: props.texts.the_introduction, screen: screen });
+            case 'the_theme':
+                return _jsx(TheTheme, { texts: props.texts.the_theme });
         }
     };
     // The focus to the title of the screen shown, at each move of the way

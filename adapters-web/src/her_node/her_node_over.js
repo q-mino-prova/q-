@@ -85,6 +85,7 @@ const the_paths = {
     keep_a_draft: 'user/drafts/usecase/keep_a_draft',
     drop_a_draft: 'user/drafts/usecase/drop_a_draft',
     change_face: 'user/choices/usecase/change_face',
+    choose_a_theme: 'user/choices/usecase/choose_a_theme',
 };
 /** Whether they have her yet, in the screens' words. */
 const the_confirmation_of = (confirmation) => {
@@ -235,6 +236,10 @@ export const her_node_over = (wiring) => {
                 const input = { face: what.face };
                 return what_user_did(wiring.user.change_face(as_the_user(the_paths.change_face, input), input));
             }
+            case 'to_choose_a_theme': {
+                const input = { theme: what.theme };
+                return what_user_did(wiring.user.choose_a_theme(as_the_user(the_paths.choose_a_theme, input), input));
+            }
         }
     };
     /**
@@ -323,6 +328,7 @@ export const her_node_over = (wiring) => {
     return {
         her_faces: async () => (await the_entries_of_self(self_usecase.my_faces[zz.$UseCase].entry, wiring.self('my_faces', {}))).map(a_face_seen),
         the_active_face: async () => (await the_entries_of_user(wiring.user.the_active_face(now(), {})))[0]?.face,
+        the_theme: async () => (await the_entries_of_user(wiring.user.the_theme(now(), {})))[0]?.theme,
         her_contacts,
         a_contact: async (bond) => {
             const [card] = await the_entries_of_self(self_usecase.a_bond[zz.$UseCase].entry, wiring.self('a_bond', { bond_id: bond }));
