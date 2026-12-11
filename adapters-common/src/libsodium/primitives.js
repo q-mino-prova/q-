@@ -1,7 +1,9 @@
 // The primitives port of `seals` (GR-5, SEA-5) over libsodium (step 18,
 // SEA-9): each call one of libsodium's ready constructions, translated
-// (ADP-1). The same wasm in the browser and in Node (§ 6).
+// (ADP-1). The same wasm in the browser and in Node (§ 6). The two calls on
+// secp256k1, which libsodium has not, are noble's (SEA-10).
 import sodium from 'libsodium-wrappers-sumo';
+import { schnorr_over_noble } from "../secp256k1/index.js";
 /**
  * The port, once libsodium is ready. A private key is the seed of its Ed25519
  * key pair (`crypto_sign_seed_keypair`); X25519 is the form libsodium
@@ -52,8 +54,9 @@ const over_libsodium = {
     },
     blake2b_256: (data) => sodium.crypto_generichash(32, data, null),
     random_bytes: (length) => sodium.randombytes_buf(length),
+    ...schnorr_over_noble,
 };
-/** The primitives port of `seals` over libsodium, once its wasm is loaded. */
+/** The primitives port of `seals` over libsodium, once its wasm is loaded, with BIP-340 over noble (SEA-10). */
 export const libsodium_primitives = async () => {
     await sodium.ready;
     return over_libsodium;

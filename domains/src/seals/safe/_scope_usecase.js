@@ -13,5 +13,6 @@ export * as effect from "./_effect.js";
 export * as face_selection from "./_face_selection.js";
 export * as mailbox_key_selection from "./_mailbox_key_selection.js";
 export * as face_calculation from "./_face_calculation.js";
+export * as mailbox_key_calculation from "./_mailbox_key_calculation.js";
 export * as command from "./_command.js";
 export * as query from "./_query.js";

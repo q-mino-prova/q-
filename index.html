@@ -2,9 +2,13 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-jdc0NsH62VY6MrOzb7ZExNICs3IzIwrSbAV8X7/lqYg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://relay.cumino.aleclofabbro.it; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-04Pr8gC1MfpvCw641JZtICP+r9LDOEVejPylkPcMPGQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://relay.cumino.aleclofabbro.it; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <script type="importmap">{
   "imports": {
+    "@noble/curves/secp256k1.js": "./vendor/@noble/curves/secp256k1.js",
+    "@noble/hashes/hmac.js": "./vendor/@noble/hashes/hmac.js",
+    "@noble/hashes/sha2.js": "./vendor/@noble/hashes/sha2.js",
+    "@noble/hashes/utils.js": "./vendor/@noble/hashes/utils.js",
     "@preact/signals": "./vendor/@preact/signals/dist/signals.module.js",
     "@preact/signals-core": "./vendor/@preact/signals-core/dist/signals-core.module.js",
     "@q-mino/adapters-common": "./adapters-common/src/index.js",
@@ -170,6 +174,8 @@
     <link rel="modulepreload" href="./adapters-common/src/libsodium/primitives.js" />
     <link rel="modulepreload" href="./adapters-common/src/ports/index.js" />
     <link rel="modulepreload" href="./adapters-common/src/qr/index.js" />
+    <link rel="modulepreload" href="./adapters-common/src/secp256k1/index.js" />
+    <link rel="modulepreload" href="./adapters-common/src/secp256k1/schnorr.js" />
     <link rel="modulepreload" href="./adapters-common/src/user/index.js" />
     <link rel="modulepreload" href="./adapters-common/src/user/the_news.js" />
     <link rel="modulepreload" href="./adapters-common/src/user/the_port_toward_self.js" />
@@ -594,6 +600,7 @@
     <link rel="modulepreload" href="./domains/src/seals/safe/_face_selection.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/_fact.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/_id.js" />
+    <link rel="modulepreload" href="./domains/src/seals/safe/_mailbox_key_calculation.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/_mailbox_key_selection.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/_majors.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/_predicate.js" />
@@ -621,6 +628,7 @@
     <link rel="modulepreload" href="./domains/src/seals/safe/face_selection.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/fact.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/id.js" />
+    <link rel="modulepreload" href="./domains/src/seals/safe/mailbox_key_calculation.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/mailbox_key_selection.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/predicate.js" />
     <link rel="modulepreload" href="./domains/src/seals/safe/query.js" />
@@ -898,6 +906,17 @@
     <link rel="modulepreload" href="./phone/src/texts/screens/what_happened.js" />
     <link rel="modulepreload" href="./phone/src/the_parts.js" />
     <link rel="modulepreload" href="./phone/src/the_project.js" />
+    <link rel="modulepreload" href="./vendor/@noble/curves/abstract/curve.js" />
+    <link rel="modulepreload" href="./vendor/@noble/curves/abstract/hash-to-curve.js" />
+    <link rel="modulepreload" href="./vendor/@noble/curves/abstract/modular.js" />
+    <link rel="modulepreload" href="./vendor/@noble/curves/abstract/weierstrass.js" />
+    <link rel="modulepreload" href="./vendor/@noble/curves/secp256k1.js" />
+    <link rel="modulepreload" href="./vendor/@noble/curves/utils.js" />
+    <link rel="modulepreload" href="./vendor/@noble/hashes/_md.js" />
+    <link rel="modulepreload" href="./vendor/@noble/hashes/_u64.js" />
+    <link rel="modulepreload" href="./vendor/@noble/hashes/hmac.js" />
+    <link rel="modulepreload" href="./vendor/@noble/hashes/sha2.js" />
+    <link rel="modulepreload" href="./vendor/@noble/hashes/utils.js" />
     <link rel="modulepreload" href="./vendor/@preact/signals-core/dist/signals-core.module.js" />
     <link rel="modulepreload" href="./vendor/@preact/signals/dist/signals.module.js" />
     <link rel="modulepreload" href="./vendor/libsodium-sumo/dist/modules-sumo-esm/libsodium-sumo.mjs" />

@@ -4,7 +4,7 @@
 // so that one import gives both. Only this module imports `version.ts`.
 import * as version from "./version.js";
 /**
- * The safe, as the node has kept its secrets since stage 1.
+ * The safe, as the node has kept its secrets since stage 1, its mailbox keys on Nostr since 1.1.0.
  *
  * @see {@link version.safe}
  */
