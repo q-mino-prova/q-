@@ -93,6 +93,7 @@ const the_invocation_of = (what, relays) => {
                         mailbox: {
                             deposit_address: what.their_ticket.mailbox.deposit_address,
                             relays: [...what.their_ticket.mailbox.relays],
+                            nostr_deposit_address: what.their_ticket.mailbox.nostr_deposit_address,
                         },
                     },
                     name: what.name,

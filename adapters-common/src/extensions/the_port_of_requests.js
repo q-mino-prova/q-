@@ -140,6 +140,7 @@ const a_request_through_post = (wiring) => {
                 mailbox: {
                     deposit_address: bond.to.mailbox.deposit_address,
                     relays: [...bond.to.mailbox.relays],
+                    nostr_deposit_address: bond.to.mailbox.nostr_deposit_address,
                 },
             },
             invokes: request.invokes,

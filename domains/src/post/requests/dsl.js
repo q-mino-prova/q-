@@ -76,6 +76,7 @@ export const the_deposit_of_a_letter = (machine_of, mailbox) => async (entry) =>
         operation: _post.dsl.the_operation_of_a_deposit(machine)(entry.id, entry.payload.letter.to),
         deposit_address: entry.payload.letter.to,
         relays: entry.payload.relays,
+        nostr_deposit_address: entry.payload.nostr_deposit_address,
         envelope: sealed.envelope,
     });
     switch (deposited.outcome) {

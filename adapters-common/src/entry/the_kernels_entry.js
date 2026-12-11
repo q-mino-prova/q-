@@ -272,6 +272,7 @@ export const the_kernels_entry = (wiring) => {
             operation: the_operation_of_a_deposit(machine)(identity, their_mailbox.deposit_address),
             deposit_address: their_mailbox.deposit_address,
             relays: [...their_mailbox.relays],
+            nostr_deposit_address: their_mailbox.nostr_deposit_address,
             envelope: sealed.envelope,
         });
         switch (deposited.outcome) {

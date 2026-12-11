@@ -10,7 +10,7 @@
 import * as zz from '@q-mino/domains/library';
 import { registry } from '@q-mino/domains/bonds/address_book/_registry.ts';
 import { bond, face } from '@q-mino/domains/bonds/address_book/_value.ts';
-import { a_bond_is_there, a_face_is_there, i_opened_their_ticket_within_the_window_of_a_crossing_of, my_introduction_is_sent, the_bond_is_kept, the_bond_is_removed, the_confirmation_is_received, the_content_a_ticket_s_secret_signs, the_face_is_being_made, the_face_is_made, the_ticket_has_expired, the_ticket_is_being_prepared, the_ticket_is_ready, their_introduction_is_declared_within_the_window_of_a_crossing_of, } from '@q-mino/domains/bonds/address_book/_dsl.ts';
+import { a_bond_is_there, a_face_is_there, i_opened_their_ticket_within_the_window_of_a_crossing_of, my_introduction_is_sent, the_bond_is_kept, the_bond_is_removed, the_confirmation_is_received, the_content_a_ticket_s_secret_signs, the_face_is_being_made, the_face_is_made, the_ticket_has_expired, the_ticket_is_being_prepared, the_ticket_is_ready, their_introduction_is_declared_within_the_window_of_a_crossing_of, my_mailbox_drawn, } from '@q-mino/domains/bonds/address_book/_dsl.ts';
 import { a_bond, accept_their_introduction, keep_the_key_of_a_face, keep_the_mailbox_of_a_ticket, let_a_ticket_expire, make_my_first_face, my_bonds, my_faces, my_ticket, open_their_ticket, prepare_a_ticket, remove_a_bond, rename_a_bond, the_bond_at_my_mailbox, the_mailboxes_i_collect, the_ticket_at_my_mailbox, } from '@q-mino/domains/bonds/address_book/_usecase.ts';
 import { the_signature_holds } from '@q-mino/domains/seals/safe/_dsl.ts';
 import { execute_in, recorded_in, the_operators, } from "../command.js";
@@ -213,10 +213,11 @@ const bonds_writes = {
     'bonds/address_book/fact/a_first_face_has_been_asked_for': ({ face_being_made }) => a_new(a_face_s_key(face_being_made.id), face_being_made),
     'bonds/address_book/fact/a_face_has_been_made': ({ made_face }) => with_the_face(made_face.id, made_face),
     'bonds/address_book/fact/a_ticket_has_been_asked_for': ({ ticket_being_prepared }) => a_new(a_bond_s_key(ticket_being_prepared.id), ticket_being_prepared),
-    // Not a pick (BND-8): the D of the ticket's mailbox beside its relays, and the ticket ready.
-    'bonds/address_book/fact/a_ticket_has_been_prepared': ({ bond_id, deposit_address }) => the_bond_after(bond_id, (before) => ({
+    // Not a pick (BND-8): the D of the ticket's mailbox beside its relays, its deposit address on
+    // Nostr if a relay is Nostr's (BND-4), and the ticket ready.
+    'bonds/address_book/fact/a_ticket_has_been_prepared': ({ bond_id, ...drawn }) => the_bond_after(bond_id, (before) => ({
         status: 'ticket_ready',
-        my_mailbox: { relays: before.my_mailbox.relays, deposit_address },
+        my_mailbox: my_mailbox_drawn(before.my_mailbox, drawn),
     })),
     'bonds/address_book/fact/a_mailbox_has_come_for_an_expired_ticket': () => nothing,
     'bonds/address_book/fact/a_ticket_has_expired': ({ expired_ticket }) => with_the_bond(expired_ticket.id, expired_ticket),

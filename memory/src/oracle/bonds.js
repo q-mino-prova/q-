@@ -8,7 +8,7 @@
 import * as zz from '@q-mino/domains/library';
 import { registry } from '@q-mino/domains/bonds/address_book/_registry.ts';
 import { bond, face } from '@q-mino/domains/bonds/address_book/_value.ts';
-import { a_bond_is_there, a_face_is_there, my_introduction_is_sent, the_bond_is_kept, the_bond_is_removed, the_confirmation_is_received, the_content_a_ticket_s_secret_signs, the_face_is_being_made, the_face_is_made, i_opened_their_ticket_within_the_window_of_a_crossing_of, their_introduction_is_declared_within_the_window_of_a_crossing_of, the_ticket_has_expired, the_ticket_is_being_prepared, the_ticket_is_ready, } from '@q-mino/domains/bonds/address_book/_dsl.ts';
+import { a_bond_is_there, a_face_is_there, my_introduction_is_sent, the_bond_is_kept, the_bond_is_removed, the_confirmation_is_received, the_content_a_ticket_s_secret_signs, the_face_is_being_made, the_face_is_made, i_opened_their_ticket_within_the_window_of_a_crossing_of, their_introduction_is_declared_within_the_window_of_a_crossing_of, the_ticket_has_expired, the_ticket_is_being_prepared, the_ticket_is_ready, my_mailbox_drawn, } from '@q-mino/domains/bonds/address_book/_dsl.ts';
 import { a_bond, accept_their_introduction, keep_the_key_of_a_face, keep_the_mailbox_of_a_ticket, let_a_ticket_expire, make_my_first_face, my_bonds, my_faces, my_ticket, open_their_ticket, prepare_a_ticket, remove_a_bond, rename_a_bond, the_bond_at_my_mailbox, the_mailboxes_i_collect, the_ticket_at_my_mailbox, } from '@q-mino/domains/bonds/address_book/_usecase.ts';
 import { the_signature_holds } from '@q-mino/domains/seals/safe/_dsl.ts';
 import { after, algebra, execute, page, read, recorded, selection_operators, } from "./interpreter.js";
@@ -199,14 +199,15 @@ export const bonds_writes = {
             bonds: new Map(state.address_book.bonds).set(ticket_being_prepared.id, ticket_being_prepared),
         },
     }),
-    // Not a pick (BND-8): the D of the ticket's mailbox beside its relays, and the ticket ready.
-    'bonds/address_book/fact/a_ticket_has_been_prepared': ({ bond_id, deposit_address }) => (state) => {
+    // Not a pick (BND-8): the D of the ticket's mailbox beside its relays, its deposit address on
+    // Nostr if a relay is Nostr's (BND-4), and the ticket ready.
+    'bonds/address_book/fact/a_ticket_has_been_prepared': ({ bond_id, ...drawn }) => (state) => {
         const before = the_bond(state, bond_id);
         return before === undefined
             ? {}
             : with_the_bond(bond_id, {
                 status: 'ticket_ready',
-                my_mailbox: { relays: before.my_mailbox.relays, deposit_address },
+                my_mailbox: my_mailbox_drawn(before.my_mailbox, drawn),
             })(state);
     },
     'bonds/address_book/fact/a_mailbox_has_come_for_an_expired_ticket': () => nothing,

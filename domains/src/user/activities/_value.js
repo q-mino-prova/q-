@@ -5,7 +5,9 @@
 import { z } from 'zod';
 import * as value from "./value.js";
 /**
- * Their ticket, as she scanned it or opened its link (BND-7, WEB-1), in her words.
+ * Their ticket, as she scanned it or opened its link (BND-7, WEB-1), in her
+ * words: a relay of Cumino's by its URL, one of Nostr's by its case, and
+ * the deposit address on Nostr beside them (BND-4).
  *
  * @see {@link value.their_ticket}
  */

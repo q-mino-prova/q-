@@ -12,10 +12,13 @@ export const their_face = (face) => ({
     key: face.key,
     introduced_as: face.introduced_as,
 });
+/** A relay, as she reads it: Cumino's by its URL, Nostr's by its case. */
+export const the_relay = (relay) => typeof relay === 'string' ? relay : { a_nostr_relay: { address: relay.a_nostr_relay.address } };
 /** A mailbox, as she reads it. */
 export const the_mailbox = (mailbox) => ({
     deposit_address: mailbox.deposit_address,
-    relays: mailbox.relays,
+    relays: mailbox.relays.map(the_relay),
+    nostr_deposit_address: mailbox.nostr_deposit_address,
 });
 /** How a bond was made, as she reads it. */
 export const the_handshake = (handshake) => ({
