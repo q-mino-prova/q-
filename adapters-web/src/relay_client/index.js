@@ -250,6 +250,8 @@ export const the_relay_s_http_transports = (wiring) => {
         const relay = the_cumino_relay_of(mailbox_to_collect.relays);
         if (relay === undefined)
             throw new Error(`the mailbox at ${at} has no relay of Cumino's`);
+        if (mailbox_to_collect.collect_secret === undefined)
+            throw new Error(`the mailbox at ${at} has no R to show its relay of Cumino's (V5)`);
         const exchange = await posted('a_collect', relay, the_paths_of_the_relay.collect, { version: holder[zz.$Version], input: { deposit_address: at } }, { Authorization: `Bearer ${mailbox_to_collect.collect_secret}` });
         if (exchange.came === 'an_abort')
             throw new Error(`the collect at ${at} was aborted`, { cause: exchange.fault });

@@ -68,6 +68,8 @@ export const the_relay_s_transports = (desk, side) => {
             },
         },
         collect: async (mailbox) => {
+            if (mailbox.collect_secret === undefined)
+                throw new Error(`the mailbox at ${mailbox.deposit_address} has no R to show (V5)`);
             const caller = await the_interface({
                 shows: 'a_collect_secret',
                 secret: mailbox.collect_secret,

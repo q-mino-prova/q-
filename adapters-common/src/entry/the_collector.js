@@ -5,7 +5,12 @@ const the_entries_of = async (events) => {
         return event.event === 'snapshot' ? event.entries : [];
     return [];
 };
-/** The mailboxes the node collects now (BND-11), each with its R from the safe (SEA-4); one with no key is a fault of the wiring. */
+/**
+ * The mailboxes the node collects now (BND-11): each with its R from the
+ * safe (SEA-4) when one of its relays is Cumino's, and its key on Nostr when
+ * one is a Nostr relay (SEA-10, V5); one with no key, or a Nostr relay and no
+ * deposit address on Nostr, is a fault of the wiring.
+ */
 const the_mailboxes_of = async (wiring, faults) => {
     const now = () => ({
         now: wiring.clock.now(),
@@ -13,15 +18,36 @@ const the_mailboxes_of = async (wiring, faults) => {
     });
     const mailboxes = await the_entries_of(wiring.address_book.the_mailboxes_i_collect(now(), {}));
     const each = await Promise.all(mailboxes.map(async (mailbox) => {
-        const [key] = await the_entries_of(wiring.safe.the_key_of_a_mailbox(now(), { mailbox_key_id: mailbox.id }));
-        if (key === undefined) {
+        const { deposit_address, relays, nostr_deposit_address } = mailbox.my_mailbox;
+        const on_cumino = relays.some((relay) => typeof relay === 'string');
+        const on_nostr = relays.some((relay) => typeof relay !== 'string');
+        const [key] = on_cumino
+            ? await the_entries_of(wiring.safe.the_key_of_a_mailbox(now(), { mailbox_key_id: mailbox.id }))
+            : [];
+        if (on_cumino && key === undefined) {
             faults.push(new Error(`no key of the mailbox of ${mailbox.id} in the safe (SEA-4)`));
             return undefined;
         }
+        if (on_nostr && nostr_deposit_address === undefined) {
+            faults.push(new Error(`no deposit address on Nostr for the mailbox of ${mailbox.id}`));
+            return undefined;
+        }
+        const signs = async (digest) => {
+            const [signed] = await the_entries_of(wiring.safe.a_digest_signed_by_a_mailbox_key(now(), {
+                mailbox_key_id: mailbox.id,
+                digest,
+            }));
+            if (signed === undefined)
+                throw new Error(`no signature of the mailbox of ${mailbox.id} by the safe (SEA-10)`);
+            return signed.signature;
+        };
         return {
-            deposit_address: mailbox.my_mailbox.deposit_address,
-            collect_secret: key.collect_secret,
-            relays: mailbox.my_mailbox.relays,
+            deposit_address,
+            relays,
+            collect_secret: key?.collect_secret,
+            key_on_nostr: on_nostr && nostr_deposit_address !== undefined
+                ? { nostr_deposit_address, signs }
+                : undefined,
         };
     }));
     return each.filter((mailbox) => mailbox !== undefined);

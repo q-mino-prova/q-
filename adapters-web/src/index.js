@@ -11,3 +11,4 @@ export { scan_with_a_camera, the_camera, open_a_camera, why_not_on, the_constrai
 export { save_a_file, pick_a_file, a_saved_file_s_minute, } from "./files/index.js";
 export { the_relay_s_http_transports, the_longest_wait_for_the_relay, the_paths_of_the_relay, } from "./relay_client/index.js";
 export { delete_the_node_s_database, open_the_node_s_database, ask_to_be_the_writer, the_writer_s_lock, ask_to_keep_the_storage, on_indexeddb, the_node_s_storage, } from "./indexeddb/index.js";
+export { the_nostr_client, the_answer_to_a_wrap, the_kind_of_a_wrap, the_life_of_a_wrap, the_most_a_wrap_is_moved_back, the_window_of_a_collect, the_longest_wait_for_a_nostr_relay, the_idle_time_of_a_connection, } from "./nostr_client/index.js";

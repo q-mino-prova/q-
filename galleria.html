@@ -2,7 +2,7 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-04Pr8gC1MfpvCw641JZtICP+r9LDOEVejPylkPcMPGQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://relay.cumino.aleclofabbro.it; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-tCrZalTKJ5R5wjoh4pUEITNMPKiN5OQQl7n+MhXPthU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://relay.cumino.aleclofabbro.it; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <script type="importmap">{
   "imports": {
     "@noble/curves/secp256k1.js": "./vendor/@noble/curves/secp256k1.js",
@@ -130,6 +130,8 @@
     "@q-mino/ping_pong/texts/it.json": "./ext/ping_pong/texts/it.json",
     "libsodium-sumo": "./vendor/libsodium-sumo/dist/modules-sumo-esm/libsodium-sumo.mjs",
     "libsodium-wrappers-sumo": "./vendor/libsodium-wrappers-sumo/dist/modules-sumo-esm/libsodium-wrappers.mjs",
+    "nostr-tools/abstract-relay": "./vendor/nostr-tools/lib/esm/abstract-relay.js",
+    "nostr-tools/pure": "./vendor/nostr-tools/lib/esm/pure.js",
     "preact": "./vendor/preact/dist/preact.mjs",
     "preact/hooks": "./vendor/preact/hooks/dist/hooks.mjs",
     "preact/jsx-runtime": "./vendor/preact/jsx-runtime/dist/jsxRuntime.mjs",
@@ -176,6 +178,7 @@
     <link rel="modulepreload" href="./adapters-common/src/qr/index.js" />
     <link rel="modulepreload" href="./adapters-common/src/secp256k1/index.js" />
     <link rel="modulepreload" href="./adapters-common/src/secp256k1/schnorr.js" />
+    <link rel="modulepreload" href="./adapters-common/src/transports/index.js" />
     <link rel="modulepreload" href="./adapters-common/src/user/index.js" />
     <link rel="modulepreload" href="./adapters-common/src/user/the_news.js" />
     <link rel="modulepreload" href="./adapters-common/src/user/the_port_toward_self.js" />
@@ -213,6 +216,7 @@
     <link rel="modulepreload" href="./adapters-web/src/indexeddb/the_storage_kept.js" />
     <link rel="modulepreload" href="./adapters-web/src/indexeddb/the_writer.js" />
     <link rel="modulepreload" href="./adapters-web/src/network/index.js" />
+    <link rel="modulepreload" href="./adapters-web/src/nostr_client/index.js" />
     <link rel="modulepreload" href="./adapters-web/src/qr/index.js" />
     <link rel="modulepreload" href="./adapters-web/src/randomness/index.js" />
     <link rel="modulepreload" href="./adapters-web/src/relay_client/index.js" />
@@ -965,6 +969,8 @@
     <link rel="modulepreload" href="./vendor/@preact/signals/dist/signals.module.js" />
     <link rel="modulepreload" href="./vendor/libsodium-sumo/dist/modules-sumo-esm/libsodium-sumo.mjs" />
     <link rel="modulepreload" href="./vendor/libsodium-wrappers-sumo/dist/modules-sumo-esm/libsodium-wrappers.mjs" />
+    <link rel="modulepreload" href="./vendor/nostr-tools/lib/esm/abstract-relay.js" />
+    <link rel="modulepreload" href="./vendor/nostr-tools/lib/esm/pure.js" />
     <link rel="modulepreload" href="./vendor/preact/dist/preact.mjs" />
     <link rel="modulepreload" href="./vendor/preact/hooks/dist/hooks.mjs" />
     <link rel="modulepreload" href="./vendor/preact/jsx-runtime/dist/jsxRuntime.mjs" />
