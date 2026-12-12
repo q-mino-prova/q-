@@ -17,9 +17,3 @@ export const the_mailbox_key_has_this_id = selection.the_mailbox_key_has_this_id
  * @see {@link selection.the_mailbox_key_is_drawn}
  */
 export const the_mailbox_key_is_drawn = selection.the_mailbox_key_is_drawn.brand();
-/**
- * The mailbox key has its key on Nostr: drawn since the safe 1.1.0, with its deposit address on Nostr (SEA-10).
- *
- * @see {@link selection.the_mailbox_key_is_on_nostr}
- */
-export const the_mailbox_key_is_on_nostr = selection.the_mailbox_key_is_on_nostr.brand();

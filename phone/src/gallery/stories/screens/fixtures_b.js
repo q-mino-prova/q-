@@ -16,7 +16,10 @@ export const the_link_of = the_link_of_a_ticket('https://cumino.example/q-/');
 export const a_ticket = (introduced_as, letter) => activities_value.their_ticket.parse({
     key: `${letter.repeat(42)}A`,
     introduced_as,
-    mailbox: { deposit_address: `D_${letter}`, relays: ['https://relay.example'] },
+    mailbox: {
+        deposit_address: `D_${letter}`,
+        relays: [{ a_cumino_relay: { address: 'https://relay.example' } }],
+    },
     secret: `${letter.repeat(85)}A`,
 });
 export const bruno_s_ticket = a_ticket('Bruno', 'b');

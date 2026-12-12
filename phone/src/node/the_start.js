@@ -6,12 +6,14 @@ import { a_phone_s_storage, the_kernel_s_domains } from "./storage.js";
 /**
  * The relays the node's tickets declare (BND-4, REL-8; Nostr's stage 1,
  * decision 4 (a)): the Cumino relay of the release and its Nostr relays, so
- * that a bond made since is reached on any of them; or its Nostr relays
- * alone, for the round on Nostr. A bond made before keeps the relays it
- * declared: nothing moves a mailbox. [Q, C, 12 Dec 2026]
+ * that a bond is reached on any of them; or its Nostr relays alone, for
+ * the round on Nostr. A bond keeps the relays it declared: nothing moves a
+ * mailbox. [Q, C, 12 Dec 2026]
  */
 export const the_relays_declared = (configuration) => [
-    ...(configuration.declares === 'the_nostr_relays_alone' ? [] : [configuration.relay]),
+    ...(configuration.declares === 'the_nostr_relays_alone'
+        ? []
+        : [{ a_cumino_relay: { address: configuration.relay } }]),
     ...configuration.nostr_relays.map((address) => ({ a_nostr_relay: { address } })),
 ];
 /** How often the collector passes while the app is open (STK-3, PWA-2): no push in stage 1, so the phone collects while it is open. */

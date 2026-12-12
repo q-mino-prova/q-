@@ -31,7 +31,7 @@ export const signature = value.signature;
  */
 export const deposit_address = value.deposit_address;
 /**
- * A relay of Cumino's, deposited on by D over its HTTP interface (MBX-9): its `https` URL, as a bond keeps it (BND-4).
+ * A relay of Cumino's, deposited on by D over its HTTP interface (MBX-9): its `https` URL, under the case's name (BND-4).
  *
  * @see {@link value.a_cumino_relay}
  */
@@ -43,7 +43,7 @@ export const a_cumino_relay = value.a_cumino_relay;
  */
 export const a_nostr_relay = value.a_nostr_relay;
 /**
- * A relay's address, an ADT (BND-4): a relay of Cumino's, its URL as it was always written, or a relay of Nostr's.
+ * A relay's address, an ADT (BND-4): a relay of Cumino's or a relay of Nostr's, each by its case.
  *
  * @see {@link value.relay_address}
  */
@@ -69,7 +69,7 @@ export const nostr_deposit_address = value.nostr_deposit_address;
 export const mailbox = value.mailbox;
 /**
  * What a letter carries for the use case it invokes, or the event a response
- * carries, as a node writes it: a JSON value, a claim (F2), which the leaf's
+ * carries: a JSON value, a claim (F2), which the leaf's
  * schema or the asker's delivery parses, at most `the_most_a_letter_carries`
  * (PST-12). Unknown to the post's types: a recursive JSON type goes too deep
  * for the library's (TS2589).
@@ -77,15 +77,6 @@ export const mailbox = value.mailbox;
  * @see {@link value.content}
  */
 export const content = value.content;
-/**
- * What a letter received carries, its input or its event: as `content`, up
- * to `the_most_a_letter_received_carries`, what a node wrote before the
- * limit came down (PST-12): an opened letter, the response taken, the
- * answer kept.
- *
- * @see {@link value.content_received}
- */
-export const content_received = value.content_received;
 /**
  * The bytes of something the post gives the machine: a signed content, a sealed letter, an envelope.
  *

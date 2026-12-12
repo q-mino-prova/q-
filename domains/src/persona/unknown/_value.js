@@ -11,7 +11,7 @@ import * as value from "./value.js";
  */
 export const face_name = value.face_name;
 /**
- * A relay of Cumino's: its `https` URL.
+ * A relay of Cumino's: its `https` URL, under the case's name.
  *
  * @see {@link value.a_cumino_relay}
  */
@@ -23,7 +23,7 @@ export const a_cumino_relay = value.a_cumino_relay;
  */
 export const a_nostr_relay = value.a_nostr_relay;
 /**
- * The address of a relay (BND-4): a relay of Cumino's, its URL as it was always written, or a relay of Nostr's.
+ * The address of a relay (BND-4): a relay of Cumino's or a relay of Nostr's, each by its case.
  *
  * @see {@link value.relay_address}
  */

@@ -7,8 +7,8 @@
 // is told the mailbox's outcome; a collect reads every relay at once and
 // gives what they keep together, each deposit once. Like each transport it
 // composes, it keeps nothing and tries nothing again (ADP-4).
-/** A Cumino relay among a mailbox's relays: its `https` URL (BND-4). */
-const is_a_cumino_relay = (relay) => typeof relay === 'string';
+/** A Cumino relay among a mailbox's relays, by its case (BND-4). */
+const is_a_cumino_relay = (relay) => 'a_cumino_relay' in relay;
 /** How far an outcome takes a deposit: kept, then kept already, then unreachable (tried again), then refused. */
 const how_far = (outcome) => outcome.outcome === 'kept'
     ? 3
@@ -37,13 +37,11 @@ export const the_outcome_of_a_mailbox = (first, ...others) => {
         why: all.flatMap((each) => (each.outcome === 'refused' ? [each.why] : [])).join('; '),
     };
 };
-/** Each relay of a mailbox by the transport of its case: a call per Cumino relay, each once, then one for its Nostr relays together. */
+/** Each relay of a mailbox by the transport of its case: a call per Cumino relay, each address once, then one for its Nostr relays together. */
 const by_relay = (relays, of_cumino, of_nostr) => {
     const nostr = relays.filter((relay) => !is_a_cumino_relay(relay));
-    return [
-        ...[...new Set(relays.filter(is_a_cumino_relay))].map(of_cumino),
-        ...(nostr.length > 0 ? [of_nostr(nostr)] : []),
-    ];
+    const cumino = new Map(relays.filter(is_a_cumino_relay).map((relay) => [relay.a_cumino_relay.address, relay]));
+    return [...[...cumino.values()].map(of_cumino), ...(nostr.length > 0 ? [of_nostr(nostr)] : [])];
 };
 /**
  * The transports by relay (STK-7): the mailbox port deposits on every relay

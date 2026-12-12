@@ -77,7 +77,7 @@ export const the_wraps_checked_once = (check = verifyEvent) => {
 };
 /** The Nostr relays of a mailbox: their `wss` addresses, each once (a relay named twice is deposited on once). */
 const the_nostr_relays_of = (relays) => [
-    ...new Set(relays.flatMap((relay) => (typeof relay === 'string' ? [] : [relay.a_nostr_relay.address]))),
+    ...new Set(relays.flatMap((relay) => ('a_nostr_relay' in relay ? [relay.a_nostr_relay.address] : []))),
 ];
 /** Bytes in hexadecimal, as Nostr's wire writes keys, ids and signatures. */
 const hex_of = (bytes) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');

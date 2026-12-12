@@ -172,5 +172,3 @@ export const a_face_is_there = (the_face) => the_face !== undefined;
 export const the_face_is_being_made = (the_face) => the_face?.status === 'being_made';
 export const a_mailbox_key_is_there = (the_key) => the_key !== undefined;
 export const the_mailbox_key_is_being_drawn = (the_key) => the_key?.status === 'being_drawn';
-/** Whether a mailbox key has its key on Nostr: drawn since the safe 1.1.0 (SEA-10). */
-export const the_mailbox_key_is_on_nostr = (the_key) => the_key.status === 'drawn' && the_key.nostr_deposit_address !== undefined;

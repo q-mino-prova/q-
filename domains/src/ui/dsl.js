@@ -160,6 +160,6 @@ export const the_strip = (her_node) => her_node.network === 'offline'
                 ? { strip: 'the_nostr_relays_do_not_answer' }
                 : { strip: 'none' };
 /** A relay's address, as the screens write it (BND-4): its URL, whatever its case. */
-export const the_address_of_a_relay = (relay) => typeof relay === 'string' ? relay : relay.a_nostr_relay.address;
+export const the_address_of_a_relay = (relay) => 'a_cumino_relay' in relay ? relay.a_cumino_relay.address : relay.a_nostr_relay.address;
 /** Whether one of a mailbox's relays is a Nostr relay, whose flaws its screen tells (Nostr's stage 1). */
-export const it_has_a_nostr_relay = (relays) => relays.some((relay) => typeof relay !== 'string');
+export const it_has_a_nostr_relay = (relays) => relays.some((relay) => 'a_nostr_relay' in relay);

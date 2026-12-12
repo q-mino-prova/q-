@@ -204,7 +204,7 @@ export const the_relay_s_http_transports = (wiring) => {
      * mailbox on relays of Nostr's alone, which this client does not reach.
      * [Q, C, 11 Dec 2026]
      */
-    const the_cumino_relay_of = (relays) => relays.find((relay) => typeof relay === 'string');
+    const the_cumino_relay_of = (relays) => relays.flatMap((relay) => ('a_cumino_relay' in relay ? [relay.a_cumino_relay.address] : []))[0];
     const mailbox = {
         deposit: async (deposit) => {
             if (deposit.relays.length === 0)

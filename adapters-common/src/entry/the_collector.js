@@ -19,8 +19,8 @@ const the_mailboxes_of = async (wiring, faults) => {
     const mailboxes = await the_entries_of(wiring.address_book.the_mailboxes_i_collect(now(), {}));
     const each = await Promise.all(mailboxes.map(async (mailbox) => {
         const { deposit_address, relays, nostr_deposit_address } = mailbox.my_mailbox;
-        const on_cumino = relays.some((relay) => typeof relay === 'string');
-        const on_nostr = relays.some((relay) => typeof relay !== 'string');
+        const on_cumino = relays.some((relay) => 'a_cumino_relay' in relay);
+        const on_nostr = relays.some((relay) => 'a_nostr_relay' in relay);
         const [key] = on_cumino
             ? await the_entries_of(wiring.safe.the_key_of_a_mailbox(now(), { mailbox_key_id: mailbox.id }))
             : [];

@@ -45,8 +45,7 @@ export const a_face_has_been_made = fact.a_face_has_been_made.brand();
 export const a_ticket_has_been_asked_for = fact.a_ticket_has_been_asked_for.brand();
 /**
  * The safe drew the key of the ticket's mailbox (BND-8): the ticket has its
- * D, and its deposit address on Nostr if the key has one (SEA-10), and is
- * ready. The mailbox keeps the address on Nostr if a relay of it is Nostr's
+ * D and its deposit address on Nostr (SEA-10), and is ready. The mailbox keeps the address on Nostr if a relay of it is Nostr's
  * (`dsl.my_mailbox_drawn`, BND-4).
  *
  * @see {@link fact.a_ticket_has_been_prepared}

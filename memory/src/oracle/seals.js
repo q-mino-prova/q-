@@ -7,7 +7,7 @@
 // configurator's, a fake in the stories, libsodium from step 18.
 import * as zz from '@q-mino/domains/library';
 import { registry } from '@q-mino/domains/seals/safe/_registry.ts';
-import { a_face_is_there, a_mailbox_key_is_there, opened_with, the_face_is_being_made, the_mailbox_key_is_being_drawn, the_mailbox_key_is_on_nostr, the_nostr_signature_of, the_signature_of, } from '@q-mino/domains/seals/safe/_dsl.ts';
+import { a_face_is_there, a_mailbox_key_is_there, opened_with, the_face_is_being_made, the_mailbox_key_is_being_drawn, the_nostr_signature_of, the_signature_of, } from '@q-mino/domains/seals/safe/_dsl.ts';
 import { a_content_signed_by_a_face, a_digest_signed_by_a_mailbox_key, a_sealed_content_opened_by_a_face, draw_a_mailbox_key, keep_a_mailbox_key, keep_a_new_seed_and_its_face, make_a_face_from_a_new_seed, the_key_of_a_mailbox, } from '@q-mino/domains/seals/safe/_usecase.ts';
 import { after, algebra, execute, page, read, recorded, selection_operators, } from "./interpreter.js";
 /** A safe that keeps nothing yet: a node before its first face. */
@@ -36,7 +36,6 @@ export const mailbox_key_selection = {
     predicate: {
         'seals/safe/selection/mailbox_key/the_mailbox_key_has_this_id': (p) => () => (the_key) => the_key.id === p.mailbox_key_id,
         'seals/safe/selection/mailbox_key/the_mailbox_key_is_drawn': () => () => (the_key) => the_key.status === 'drawn',
-        'seals/safe/selection/mailbox_key/the_mailbox_key_is_on_nostr': () => () => (the_key) => the_mailbox_key_is_on_nostr(the_key),
     },
 };
 /**
