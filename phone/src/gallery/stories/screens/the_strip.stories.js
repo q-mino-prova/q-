@@ -21,3 +21,15 @@ export const the_relay_does_not_answer = {
 export const the_relay_is_full = {
     render: () => (_jsx(AScreenStory, { holds: { ...anna, the_relay: { ...nothing_held.the_relay, met: 'is_full' } }, plays: (hand) => hand.until_the_app_says(words.the_relay_is_full) })),
 };
+export const the_nostr_relays_do_not_answer = {
+    render: () => (_jsx(AScreenStory, { holds: {
+            ...anna,
+            the_relay: {
+                ...nothing_held.the_relay,
+                nostr_relays: [
+                    { address: 'wss://auth.nostr1.com', met: 'did_not_answer' },
+                    { address: 'wss://nos.lol', met: 'did_not_answer' },
+                ],
+            },
+        }, plays: (hand) => hand.until_the_app_says(words.the_nostr_relays_do_not_answer) })),
+};

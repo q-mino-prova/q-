@@ -1,8 +1,19 @@
-import { libsodium_primitives, the_reads_of_self } from '@q-mino/adapters-common';
-import { ask_to_keep_the_storage, delete_the_node_s_database, her_node_over, ids_drawn_at_random, the_node_s_storage, the_device_s_network, the_relay_s_http_transports, } from '@q-mino/adapters-web';
+import { libsodium_primitives, the_reads_of_self, the_transports_by_relay, } from '@q-mino/adapters-common';
+import { ask_to_keep_the_storage, delete_the_node_s_database, her_node_over, ids_drawn_at_random, the_node_s_storage, the_device_s_network, the_nostr_client, the_relay_s_http_transports, } from '@q-mino/adapters-web';
 import { ARecordOutOfItsForm } from '@q-mino/adapters-common';
 import { phone, TheExtensionsDoNotCompose, } from '@q-mino/memory';
 import { a_phone_s_storage, the_kernel_s_domains } from "./storage.js";
+/**
+ * The relays the node's tickets declare (BND-4, REL-8; Nostr's stage 1,
+ * decision 4 (a)): the Cumino relay of the release and its Nostr relays, so
+ * that a bond made since is reached on any of them; or its Nostr relays
+ * alone, for the round on Nostr. A bond made before keeps the relays it
+ * declared: nothing moves a mailbox. [Q, C, 12 Dec 2026]
+ */
+export const the_relays_declared = (configuration) => [
+    ...(configuration.declares === 'the_nostr_relays_alone' ? [] : [configuration.relay]),
+    ...configuration.nostr_relays.map((address) => ({ a_nostr_relay: { address } })),
+];
 /** How often the collector passes while the app is open (STK-3, PWA-2): no push in stage 1, so the phone collects while it is open. */
 export const a_collect_every = 5_000;
 const why_of = (fault) => (fault instanceof Error ? fault.message : String(fault));
@@ -116,10 +127,20 @@ export const the_start = (browser, configuration, time) => async (how) => {
         return { start: 'another_tab' };
     }
     const the_storage = await ask_to_keep_the_storage(browser.storage);
-    const transports = the_relay_s_http_transports({
+    // Each relay by the transport of its case (STK-7): Cumino's over HTTP
+    // (WEB-6), Nostr's over their WebSockets (WEB-33), whose connections are
+    // closed when the node stops.
+    const of_cumino = the_relay_s_http_transports({
         fetch: browser.fetch,
         elapsed: time.elapsed,
     });
+    const of_nostr = the_nostr_client({
+        web_socket: browser.web_socket,
+        clock: time.clock,
+        elapsed: time.elapsed,
+        randomness: browser.crypto,
+    });
+    const transports = the_transports_by_relay({ of_cumino, of_nostr });
     const post = told_when_it_aborts(transports.mailbox);
     const world = {
         clock: time.clock,
@@ -128,7 +149,7 @@ export const the_start = (browser, configuration, time) => async (how) => {
         mailbox: post.mailbox,
         collect: transports.collect,
         extensions: configuration.extensions,
-        relays: [configuration.relay],
+        relays: the_relays_declared(configuration),
     };
     let node;
     try {
@@ -136,6 +157,7 @@ export const the_start = (browser, configuration, time) => async (how) => {
     }
     catch (fault) {
         // A composition fault (CFG-2, EXT-4): the node does not start, and lets the writer go.
+        of_nostr.closes();
         opened.let_go();
         opened.connection.close();
         return { start: 'it_does_not_start', why: why_it_does_not_start(fault) };
@@ -170,8 +192,9 @@ export const the_start = (browser, configuration, time) => async (how) => {
                 node.trace(entry);
             },
         },
-        // The relay of the configuration, as the server's screen tells it, and how the client last met it (UI-5).
-        the_relay: { address: configuration.relay, as_met: transports.the_relay },
+        // The relays of the configuration, as the server's screen tells them, and how the clients last met them (UI-5).
+        the_relay: { address: configuration.relay, as_met: of_cumino.the_relay },
+        the_nostr_relays: { addresses: configuration.nostr_relays, as_met: of_nostr.the_relays },
         // The device's network, which tells no network apart from a relay silent (UI-5's strip).
         the_network: the_device_s_network(browser.network),
     });
@@ -179,6 +202,7 @@ export const the_start = (browser, configuration, time) => async (how) => {
     const stops = () => {
         the_end ??= (async () => {
             await stops_running();
+            of_nostr.closes();
             opened.let_go();
             opened.connection.close();
         })();

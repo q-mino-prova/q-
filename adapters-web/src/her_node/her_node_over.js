@@ -145,8 +145,6 @@ const a_contact_seen = (bond) => ui_value.a_contact_seen.parse({
     introduced_as: bond.their_face.introduced_as,
     confirmation: the_confirmation_of(bond.confirmation),
 });
-/** A relay of a mailbox, as the screens show it: its URL, `https` for Cumino's, `wss` for Nostr's (BND-4). */
-const the_address_of = (relay) => typeof relay === 'string' ? relay : relay.a_nostr_relay.address;
 /** A contact's card, as the screens show it. */
 const a_contact_card = (bond) => ui_value.a_contact_card.parse({
     bond: bond.bond_id,
@@ -154,7 +152,7 @@ const a_contact_card = (bond) => ui_value.a_contact_card.parse({
     introduced_as: bond.their_face.introduced_as,
     confirmation: the_confirmation_of(bond.confirmation),
     handshake: { way: the_ways[bond.handshake.way], at: bond.handshake.at },
-    their_relays: bond.their_mailbox.relays.map(the_address_of),
+    their_relays: bond.their_mailbox.relays,
 });
 /** Her ticket ready, as the screens show it. */
 const a_ticket_ready = (ticket) => ui_value.a_ticket_ready.parse({ bond: ticket.bond_id, expires_at: ticket.expires_at });
@@ -287,12 +285,14 @@ export const her_node_over = (wiring) => {
         void follows().catch(told);
         const stop_the_news = wiring.the_news.when_written(told);
         const stop_the_relay = wiring.the_relay.as_met.when_it_changes(told);
+        const stop_the_nostr_relays = wiring.the_nostr_relays.as_met.when_it_changes(told);
         const stop_the_network = wiring.the_network.when_it_changes(told);
         return () => {
             following = false;
             stop_now();
             stop_the_news();
             stop_the_relay();
+            stop_the_nostr_relays();
             stop_the_network();
             void log.return?.().catch(() => undefined);
         };
@@ -344,6 +344,10 @@ export const her_node_over = (wiring) => {
         the_relay: () => Promise.resolve({
             address: wiring.the_relay.address,
             met: the_relay_met(wiring.the_relay.as_met.last()),
+            nostr_relays: wiring.the_nostr_relays.addresses.map((address) => ({
+                address,
+                met: the_relay_met(wiring.the_nostr_relays.as_met.last(address)),
+            })),
         }),
         the_network: () => Promise.resolve(wiring.the_network.now()),
         an_activity: async (activity_id) => (await the_entries_of_user(wiring.user.an_activity(now(), { activity_id })))[0],

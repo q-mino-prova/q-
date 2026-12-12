@@ -7,5 +7,8 @@ export const the_server = {
     it_is_told_not_guaranteed: 'Cumino non può verificarlo: te lo dice, non lo garantisce.',
     // [Q, C, provisional: A to confirm] (REL-8): the link to docs/relay.md, in English.
     its_public_configuration: 'Cosa dichiara chi lo gestisce: la sua configurazione pubblica (in inglese)',
+    // [Q, C, provisional: A to confirm, 12 Dec 2026] (Nostr's stage 1, REL-8).
+    the_nostr_relays: (addresses) => `Con i contatti nuovi le lettere passano anche da relay Nostr, gestiti da altri: ${addresses.join(' · ')}.`,
+    what_the_nostr_relays_are: 'Cosa sono i relay Nostr e cosa vedono (in inglese)',
     go_on: 'Continua',
 };

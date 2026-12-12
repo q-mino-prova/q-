@@ -143,8 +143,11 @@ export const a_letter_of = (held, extension) => held.whose.of === 'an_extension'
 export const it_happened_to = (happened, extension) => 'extension' in happened && happened.extension === extension;
 /**
  * The strip over every screen (UI-5): no network, when her phone tells it,
- * whatever the relay last did; else the relay that did not answer when her
- * node last met it, or that answered it is full (REL-3); else none.
+ * whatever the relays last did; else the Cumino relay that did not answer
+ * when her node last met it, or that answered it is full (REL-3); else the
+ * Nostr relays of her configuration when none of them answered (a delivery
+ * is "at least once, on at least one relay", STK-7: one silent among others
+ * that answer holds no letter); else none. [Q, C, 12 Dec 2026]
  */
 export const the_strip = (her_node) => her_node.network === 'offline'
     ? { strip: 'no_network' }
@@ -152,4 +155,11 @@ export const the_strip = (her_node) => her_node.network === 'offline'
         ? { strip: 'the_relay_does_not_answer' }
         : her_node.relay === 'is_full'
             ? { strip: 'the_relay_is_full' }
-            : { strip: 'none' };
+            : her_node.nostr_relays.length > 0 &&
+                her_node.nostr_relays.every((met) => met === 'did_not_answer')
+                ? { strip: 'the_nostr_relays_do_not_answer' }
+                : { strip: 'none' };
+/** A relay's address, as the screens write it (BND-4): its URL, whatever its case. */
+export const the_address_of_a_relay = (relay) => typeof relay === 'string' ? relay : relay.a_nostr_relay.address;
+/** Whether one of a mailbox's relays is a Nostr relay, whose flaws its screen tells (Nostr's stage 1). */
+export const it_has_a_nostr_relay = (relays) => relays.some((relay) => typeof relay !== 'string');

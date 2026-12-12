@@ -4,8 +4,9 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "preact/jsx-ru
 // an extension and the points it holds at a place (EXT-16, WEB-22); since
 // the MVP's part 2 drawn with the design's components (WEB-27, WEB-29);
 // since part M4 of messaging each slot holds its part (K-3), and the
-// marks of a row of her contacts hold only slots, compact (MSG-15).
-import { Gesture, List, Mark, Notice, Row, Slot } from "../design/index.js";
+// marks of a row of her contacts hold only slots, compact (MSG-15); since
+// Nostr's stage 1 the flaws of the Nostr relays.
+import { Flaw, Gesture, List, Mark, Notice, Row, Slot } from "../design/index.js";
 import * as ui from '@q-mino/domains/ui/_dsl.ts';
 import { in_its_words, the_app, the_word_or_its_fault, the_words_of_an_actions_end, the_words_of_an_end, } from "./the_app.js";
 import { APart } from "./a_part.js";
@@ -97,4 +98,13 @@ export const ThePoints = (props) => {
                         } }), _jsx(TheCourseOfAnAction, { extension: props.mark.extension, course: props.course_of(action) })] }, action))), props.mark.slots.map((slot) => (_jsx(Slot, { place: props.mark.told.place, subject: props.mark.told, label: the_word_or_its_fault(app.common, words?.slots[slot], slot), words: app.common.the_points.the_slot, ...(props.about === undefined ? {} : { about: props.about }), children: (_, where) => (_jsx(APart, { extension: props.mark.extension, point: { point: 'slot', name: slot }, told: props.mark.told, where: where })) }, slot))), props.mark.pages.length > 0 && (_jsx(List, { children: props.mark.pages.map((page) => (_jsx(Row, { glyph: "chevron_right", title: in_its_words(app.common, words?.pages[page], page, app.common.the_points.opens_the_page), opens: () => {
                         props.opens(page);
                     } }, page))) }))] }));
+};
+/**
+ * The flaws of the Nostr relays (Nostr's stage 1, plan § 2.9), declared: on
+ * the server's screen when the configuration has Nostr relays, on a
+ * contact's when its mailbox has one. [Q, C, 12 Dec 2026]
+ */
+export const TheFlawsOfTheNostrRelays = () => {
+    const app = the_app();
+    return (_jsx(Flaw, { title: app.common.what_the_nostr_relays_do_not_guarantee, children: _jsx("ul", { "data-part": "the_flaws_of_the_nostr_relays", children: app.common.the_flaws_of_the_nostr_relays.map((flaw) => (_jsx("li", { children: flaw }, flaw))) }) }));
 };

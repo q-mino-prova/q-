@@ -216,17 +216,21 @@ export const TheScreens = (props) => {
         };
     });
     // The strip over every screen (UI-5), read again at each change of her
-    // node: no network, else the relay that did not answer; only the last
-    // read started is kept.
+    // node: no network, else the relay that did not answer, else the Nostr
+    // relays none of which answered; only the last read started is kept.
     useEffect(() => {
         let latest = 0;
         return root.changes.subscribe(() => {
             latest += 1;
             const this_read = latest;
-            void (async () => ui.the_strip({
-                relay: (await props.node.the_relay()).met,
-                network: await props.node.the_network(),
-            }))().then((strip) => {
+            void (async () => {
+                const relays = await props.node.the_relay();
+                return ui.the_strip({
+                    relay: relays.met,
+                    nostr_relays: relays.nostr_relays.map((each) => each.met),
+                    network: await props.node.the_network(),
+                });
+            })().then((strip) => {
                 if (this_read === latest)
                     root.the_strip.value = strip;
             });
@@ -313,7 +317,7 @@ export const TheScreens = (props) => {
     const strip = root.the_strip.value?.strip;
     const why = root.does_not_open.value;
     const the_way = root.way.value;
-    return (_jsx(TheAppContext.Provider, { value: root.app, children: _jsxs("main", { class: "screens", ref: the_main, children: [strip === 'no_network' && (_jsx("div", { "data-part": "strip", "data-state": strip, children: _jsx(Strip, { glyph: "wifi_off", children: props.texts.common.no_network }) })), strip === 'the_relay_does_not_answer' && (_jsx("div", { "data-part": "strip", "data-state": strip, children: _jsx(Strip, { glyph: "clock", children: props.texts.common.the_relay_does_not_answer }) })), strip === 'the_relay_is_full' && (_jsx("div", { "data-part": "strip", "data-state": strip, children: _jsx(Strip, { glyph: "circle_alert", children: props.texts.common.the_relay_is_full }) })), why !== undefined ? (_jsxs("section", { role: "alert", class: "it-does-not-start", "data-state": why.why, children: [_jsx("h1", { children: props.texts.common.it_does_not_start }), why.why === 'the_data_of_an_older_test_release' && (_jsxs(_Fragment, { children: [_jsx("p", { children: props.texts.common.the_data_of_an_older_test_release }), props.clears_the_data_and_starts_again !== undefined && (_jsx(Gesture, { kind: "dangerous", label: props.texts.common.clear_the_data_and_start_again, does: {
+    return (_jsx(TheAppContext.Provider, { value: root.app, children: _jsxs("main", { class: "screens", ref: the_main, children: [strip === 'no_network' && (_jsx("div", { "data-part": "strip", "data-state": strip, children: _jsx(Strip, { glyph: "wifi_off", children: props.texts.common.no_network }) })), strip === 'the_relay_does_not_answer' && (_jsx("div", { "data-part": "strip", "data-state": strip, children: _jsx(Strip, { glyph: "clock", children: props.texts.common.the_relay_does_not_answer }) })), strip === 'the_relay_is_full' && (_jsx("div", { "data-part": "strip", "data-state": strip, children: _jsx(Strip, { glyph: "circle_alert", children: props.texts.common.the_relay_is_full }) })), strip === 'the_nostr_relays_do_not_answer' && (_jsx("div", { "data-part": "strip", "data-state": strip, children: _jsx(Strip, { glyph: "clock", children: props.texts.common.the_nostr_relays_do_not_answer }) })), why !== undefined ? (_jsxs("section", { role: "alert", class: "it-does-not-start", "data-state": why.why, children: [_jsx("h1", { children: props.texts.common.it_does_not_start }), why.why === 'the_data_of_an_older_test_release' && (_jsxs(_Fragment, { children: [_jsx("p", { children: props.texts.common.the_data_of_an_older_test_release }), props.clears_the_data_and_starts_again !== undefined && (_jsx(Gesture, { kind: "dangerous", label: props.texts.common.clear_the_data_and_start_again, does: {
                                         does: 'taps',
                                         taps: () => {
                                             props.clears_the_data_and_starts_again?.();

@@ -66,12 +66,15 @@ const browser = {
     locks: navigator.locks,
     storage: navigator.storage,
     fetch: (address, request) => fetch(address, request),
+    web_socket: WebSocket,
     crypto,
     network: { navigator, window },
 };
 const configuration = {
     name: 'cumino',
     relay: the_build.relay,
+    nostr_relays: the_build.nostr_relays,
+    declares: the_build.declares,
     page,
     extensions: [ping_pong, messaging],
     characters: 1_000_000,

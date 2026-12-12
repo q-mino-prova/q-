@@ -11,5 +11,11 @@ export const after = (state, happens) => {
             return _ui.dsl.it_goes(state, { goes: 'to_the_start' });
     }
 };
-/** What the screen shows, given the relay of the configuration. */
-export const what_it_shows = (_state, given) => ({ relay: given.relay });
+/** What the screen shows, given the relays of the configuration: the Nostr relays, when there are some. */
+export const what_it_shows = (_state, given) => {
+    const [first, ...others] = given.nostr_relays;
+    return {
+        relay: given.relay,
+        nostr_relays: first === undefined ? { are: 'none' } : { are: 'these', addresses: [first, ...others] },
+    };
+};

@@ -22,7 +22,7 @@ export const nothing_held = {
     held_letters: [],
     happened: [],
     in_common: [],
-    the_relay: { address: 'https://relay.cumino.test', met: 'answered' },
+    the_relay: { address: 'https://relay.cumino.test', met: 'answered', nostr_relays: [] },
     the_network: 'not_told',
 };
 /** Saturday 21 November 2026, 10:00 in Rome, as the clock writes it (UTC). */

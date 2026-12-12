@@ -107,6 +107,15 @@ export const the_confirmation = value.the_confirmation;
  */
 export const a_contact_seen = value.a_contact_seen;
 /**
+ * A relay of a mailbox, as the screens show it (BND-4): a Cumino relay, its
+ * `https` URL; a Nostr relay, by its case, its `wss` URL. Nostr's stage 1,
+ * part T4: so that the contact's screen tells the flaws of the Nostr relays
+ * only when its mailbox has one. [Q, C, 12 Dec 2026]
+ *
+ * @see {@link value.a_relay_seen}
+ */
+export const a_relay_seen = value.a_relay_seen;
+/**
  * A contact's card (`a_bond`): as in the list, with how they shook hands and the relays of their mailbox.
  *
  * @see {@link value.a_contact_card}
@@ -173,7 +182,10 @@ export const the_device_s_network = value.the_device_s_network;
 /**
  * The strip over every screen (UI-5): none; no network, when her phone tells
  * it; else the relay that does not answer, or the relay full (her letters
- * wait, either way).
+ * wait, either way); else, since Nostr's stage 1, the Nostr relays of her
+ * configuration, none of which answered when her node last met them (the
+ * letters of the bonds made since wait, unless the Cumino relay keeps them).
+ * [Q, C, 12 Dec 2026]
  *
  * @see {@link value.a_strip}
  */
