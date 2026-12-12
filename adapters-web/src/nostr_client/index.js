@@ -20,7 +20,7 @@
 import { the_outcome_of_a_mailbox } from '@q-mino/adapters-common';
 import { envelope } from '@q-mino/domains/desk/holder/_value.ts';
 import { AbstractRelay, SendingOnClosedConnection } from 'nostr-tools/abstract-relay';
-import { finalizeEvent, generateSecretKey, getEventHash, verifyEvent, } from 'nostr-tools/pure';
+import { finalizeEvent, generateSecretKey, getEventHash, validateEvent, verifyEvent, } from 'nostr-tools/pure';
 import { base64url_of, bytes_of_base64url } from "../base64url/index.js";
 /** The kind of a wrap (NIP-59's gift wrap): the one kind of event the client deposits and collects. */
 export const the_kind_of_a_wrap = 1059;
@@ -42,6 +42,39 @@ export const the_window_of_a_collect = the_life_of_a_wrap + the_most_a_wrap_is_m
 export const the_longest_wait_for_a_nostr_relay = 30_000;
 /** How long a connection to a relay stays open with nothing asked on it: a minute, so that the collector's passes keep it. */
 export const the_idle_time_of_a_connection = 60_000;
+/**
+ * The wraps checked once (WEB-33): a collect is a snapshot of what the
+ * relays keep (STK-3), so each pass of the collector meets again every wrap
+ * of the window, and a relay may send each twice. A wrap's signature is
+ * checked the first time it comes (noble's Schnorr: milliseconds on a
+ * phone, a wrap at a time); met again with the same id, key and signature,
+ * it is checked by its id alone, the hash of its fields, which the
+ * signature that held is over: it holds as it held, and a wrap whose
+ * content changed under the same id does not. A wrap that did not hold is
+ * not remembered: met again, it is checked again. Those older than a
+ * collect's window are forgotten at each collect: no relay gives them any
+ * more. [Q, C, 12 Dec 2026]
+ */
+export const the_wraps_checked_once = (check = verifyEvent) => {
+    const held = new Map();
+    return {
+        holds: (wrap) => {
+            const remembered = held.get(wrap.id);
+            // Data from outside: a field out of form is no wrap, and would make the hash throw.
+            if (remembered?.pubkey === wrap.pubkey && remembered.sig === wrap.sig)
+                return validateEvent(wrap) && getEventHash(wrap) === wrap.id;
+            if (!check(wrap))
+                return false;
+            held.set(wrap.id, { pubkey: wrap.pubkey, sig: wrap.sig, created_at: wrap.created_at });
+            return true;
+        },
+        forgets_those_before: (since) => {
+            for (const [id, wrap] of held)
+                if (wrap.created_at < since)
+                    held.delete(id);
+        },
+    };
+};
 /** The Nostr relays of a mailbox: their `wss` addresses, each once (a relay named twice is deposited on once). */
 const the_nostr_relays_of = (relays) => [
     ...new Set(relays.flatMap((relay) => (typeof relay === 'string' ? [] : [relay.a_nostr_relay.address]))),
@@ -147,6 +180,8 @@ export const the_nostr_client = (wiring) => {
             };
         },
     };
+    /** The wraps the collects met, each signature checked once (on every connection: the check is not a relay's). */
+    const checked = the_wraps_checked_once();
     /** A wait for a relay, within the longest. */
     const within_the_wait = async (waiting) => Promise.race([
         waiting.then((value) => ({ heard: 'it', value }), (fault) => ({ heard: 'a_fault', fault })),
@@ -181,7 +216,7 @@ export const the_nostr_client = (wiring) => {
         }
         const opening = (async () => {
             const connected = new AbstractRelay(relay, {
-                verifyEvent,
+                verifyEvent: checked.holds,
                 websocketImplementation: wiring.web_socket,
                 idleTimeout: the_idle_time_of_a_connection,
             });
@@ -381,6 +416,7 @@ export const the_nostr_client = (wiring) => {
         if (key === undefined)
             throw new Error(`the mailbox at ${at} has no key on Nostr`);
         const p = the_hex_of(key.nostr_deposit_address, 'the deposit address on Nostr');
+        checked.forgets_those_before(now() - the_window_of_a_collect);
         const settled = await Promise.allSettled(relays.map((relay) => collected_at(relay, p, key)));
         const answered = settled.flatMap((one) => (one.status === 'fulfilled' ? [one.value] : []));
         const failed = settled.find((one) => one.status === 'rejected');

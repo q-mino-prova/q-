@@ -1,7 +1,7 @@
 export const the_build = {
-  "version": "v0.0.0-840-gaab2d75",
-  "commit": "aab2d759f0363b7212d3e7bfa72e6b605c08fde4",
-  "committed_at": "2026-12-12T00:17:44.000Z",
+  "version": "v0.0.0-842-gf71b085",
+  "commit": "f71b0858acaa7a397cdacb79f5d4b4b823b6715d",
+  "committed_at": "2026-12-12T00:52:31.000Z",
   "channel": "test",
   "relay": "https://relay.cumino.aleclofabbro.it",
   "nostr_relays": [
