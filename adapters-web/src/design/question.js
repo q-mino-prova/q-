@@ -39,5 +39,5 @@ export const Question = (props) => {
                 dialog.close();
         };
     }, []);
-    return (_jsxs("dialog", { class: "question", "data-kind": props.kind, "aria-label": props.title, ref: the_dialog, children: [_jsx("h2", { children: props.title }), props.children, _jsx("div", { "data-part": "answers", children: props.answers })] }));
+    return (_jsxs("dialog", { class: "question", "data-kind": props.kind, "aria-label": props.title, ref: the_dialog, children: [_jsx("h2", { tabIndex: -1, autofocus: true, children: props.title }), props.children, _jsx("div", { "data-part": "answers", children: props.answers })] }));
 };

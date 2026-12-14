@@ -16,3 +16,7 @@ export const done = {
 export const a_fault = {
     render: () => _jsx(Notice, { kind: "fault", children: words.something_went_wrong }),
 };
+/** What she is told once and closes (UX-R11): a title, its words, «Ho capito». */
+export const told_once = {
+    render: () => (_jsx(Notice, { kind: "information", title: words.the_system.on_this_phone, closes: { label: words.the_system.understood, taps: () => undefined }, children: words.the_system.on_this_phone_only })),
+};

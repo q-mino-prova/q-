@@ -24,7 +24,7 @@ export const APage = (props) => {
     const shown = state === undefined || read === undefined ? undefined : a_page.what_it_shows(state, read.given);
     return (_jsxs(Screen, { title: props.texts.title, state: shown?.shows, back: _jsx(Back, { onBack: () => {
                 screen.happens({ happens: 'she_goes_back' });
-            } }), children: [shown?.shows === 'no_longer_there' && (_jsx(Notice, { kind: "information", children: props.texts.no_longer_there })), shown?.shows === 'the_part' && (_jsxs(_Fragment, { children: [_jsx(Corner, { label: app.common.the_points.the_slot.who_has_the_screen, chain: [
-                            the_word_or_its_fault(app.common, app.words(shown.extension)?.name, shown.extension),
-                        ] }), _jsx(TheMark, { extension: shown.extension, children: _jsx(APart, { extension: shown.extension, point: { point: 'page', name: shown.page }, told: shown.told, where: "on_the_whole_screen" }) })] }))] }));
+            } }), end: shown?.shows === 'the_part' && (_jsx(Corner, { label: app.common.the_points.the_slot.who_has_the_screen, chain: [
+                the_word_or_its_fault(app.common, app.words(shown.extension)?.name, shown.extension),
+            ] })), children: [shown?.shows === 'no_longer_there' && (_jsx(Notice, { kind: "information", children: props.texts.no_longer_there })), shown?.shows === 'the_part' && (_jsx(_Fragment, { children: _jsx(TheMark, { extension: shown.extension, children: _jsx(APart, { extension: shown.extension, point: { point: 'page', name: shown.page }, told: shown.told, where: "on_the_whole_screen" }) }) }))] }));
 };

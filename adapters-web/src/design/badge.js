@@ -1,0 +1,2 @@
+import { jsx as _jsx, jsxs as _jsxs } from "preact/jsx-runtime";
+export const Badge = (props) => (_jsxs("span", { class: "badge", "data-kind": props.kind ?? 'to_attend', "data-shape": props.count === undefined ? 'dot' : 'count', children: [props.count !== undefined && (_jsx("span", { "aria-hidden": "true", children: props.count > 99 ? '99+' : String(props.count) })), _jsx("span", { class: "for-a-screen-reader", children: props.named })] }));

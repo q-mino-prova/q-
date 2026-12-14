@@ -1,20 +1,34 @@
-// The files of stories the gallery shows (WEB-28), in its order: the
-// tokens, the identity (PWA-7), then each component of the design (WEB-27),
-// then each screen (WEB-29).
+// The files of stories the gallery shows (WEB-28), in its order: the design
+// system (WEB-34), its foundations and then each component of the design
+// (WEB-27), the identity among them (PWA-7); then each screen (WEB-29).
 import { the_file_of } from "./a_story.js";
-import * as field from "./stories/field.stories.js";
-import * as flaw from "./stories/flaw.stories.js";
-import * as gesture from "./stories/gesture.stories.js";
-import * as icon from "./stories/icon.stories.js";
+import * as colour from "./stories/colour.stories.js";
+import * as type from "./stories/type.stories.js";
+import * as space_and_shape from "./stories/space_and_shape.stories.js";
+import * as elevation_and_movement from "./stories/elevation_and_movement.stories.js";
 import * as identity from "./stories/identity.stories.js";
-import * as list from "./stories/list.stories.js";
-import * as notice from "./stories/notice.stories.js";
+import * as icon from "./stories/icon.stories.js";
+import * as gesture from "./stories/gesture.stories.js";
+import * as bar from "./stories/bar.stories.js";
 import * as screen from "./stories/screen.stories.js";
-import * as strip from "./stories/strip.stories.js";
-import * as tokens from "./stories/tokens.stories.js";
+import * as face from "./stories/face.stories.js";
+import * as badge from "./stories/badge.stories.js";
+import * as list from "./stories/list.stories.js";
+import * as field from "./stories/field.stories.js";
+import * as switch_ from "./stories/switch.stories.js";
+import * as choices from "./stories/choices.stories.js";
+import * as conversation from "./stories/conversation.stories.js";
 import * as card from "./stories/card.stories.js";
+import * as section from "./stories/section.stories.js";
+import * as details from "./stories/details.stories.js";
+import * as empty_state from "./stories/empty_state.stories.js";
+import * as notice from "./stories/notice.stories.js";
+import * as passing_word from "./stories/passing_word.stories.js";
+import * as flaw from "./stories/flaw.stories.js";
+import * as strip from "./stories/strip.stories.js";
 import * as menu from "./stories/menu.stories.js";
 import * as question from "./stories/question.stories.js";
+import * as sheet from "./stories/sheet.stories.js";
 import * as qr from "./stories/qr.stories.js";
 import * as why from "./stories/why.stories.js";
 import * as mark from "./stories/mark.stories.js";
@@ -55,22 +69,36 @@ const the_screens = [
     the_strip,
 ];
 export const the_files = [
-    tokens,
+    colour,
+    type,
+    space_and_shape,
+    elevation_and_movement,
     identity,
     icon,
     gesture,
-    notice,
-    flaw,
-    strip,
+    bar,
+    screen,
+    face,
+    badge,
     list,
     field,
+    switch_,
+    choices,
+    conversation,
     card,
+    section,
+    details,
+    empty_state,
+    notice,
+    passing_word,
+    flaw,
+    strip,
     menu,
     question,
+    sheet,
     qr,
     why,
     mark,
     slot,
-    screen,
     ...the_screens,
 ].map(the_file_of);

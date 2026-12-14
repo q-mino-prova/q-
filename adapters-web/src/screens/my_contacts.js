@@ -6,10 +6,10 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "preact/jsx-ru
 // handshakes; the menu, a popover over the screen (WEB-29); a word when
 // something happened.
 import * as my_contacts from '@q-mino/domains/ui/my_contacts/_dsl.ts';
-import { Gesture, List, Menu, Row, Screen } from "../design/index.js";
+import { Credit, Gesture, List, Menu, Row, Screen } from "../design/index.js";
 import { a_screen, what_it_is_given } from "./a_screen.js";
 import { TheMark, ThePoints } from "./parts.js";
-import { the_app } from "./the_app.js";
+import { the_app, the_word_or_its_fault } from "./the_app.js";
 /** The glyph of each entry of the menu. */
 const the_glyph_of = {
     the_handshake_in_person: 'qr_code',
@@ -51,7 +51,13 @@ export const MyContacts = (props) => {
         screen.happens({ happens: 'she_chooses', entry });
     };
     const taps = (does) => ({ does: 'taps', taps: does });
-    return (_jsxs(Screen, { title: props.texts.title, state: it?.contacts.are, back: it !== undefined && (_jsx("span", { "data-part": "the-menu", children: _jsx(Gesture, { kind: "quiet", label: props.texts.the_menu, glyph: "ellipsis_vertical", does: taps(() => {
+    // The extensions whose parts her rows hold, each once: the place's credit names them (WEB-30).
+    const the_extensions_on_the_rows = it?.contacts.are === 'some'
+        ? [
+            ...new Set(it.contacts.list.flatMap((contact) => contact.marks.map((mark) => mark.extension))),
+        ]
+        : [];
+    return (_jsxs(Screen, { title: props.texts.title, state: it?.contacts.are, end: it !== undefined && (_jsx("span", { "data-part": "the-menu", children: _jsx(Gesture, { kind: "quiet", label: props.texts.the_menu, glyph: "ellipsis_vertical", does: taps(() => {
                     screen.happens({ happens: 'she_opens_the_menu' });
                 }) }) })), children: [it?.menu !== undefined && (_jsxs(Menu, { label: props.texts.the_menu, closes: () => {
                     screen.happens({ happens: 'she_closes_the_menu' });
@@ -69,5 +75,5 @@ export const MyContacts = (props) => {
                         ? {}
                         : {
                             below: contact.marks.map((mark) => (_jsx(TheMark, { extension: mark.extension, children: _jsx(ThePoints, { mark: mark, about: contact.name, course_of: () => ({ course: 'nothing_asked' }), taps: () => undefined, opens: () => undefined }) }, mark.extension))),
-                        }) }, contact.bond))) }))] }));
+                        }) }, contact.bond))) })), the_extensions_on_the_rows.length > 0 && (_jsx(Credit, { children: props.texts.the_lines_are_of(the_extensions_on_the_rows.map((extension) => the_word_or_its_fault(app.common, app.words(extension)?.name, extension))) }))] }));
 };
