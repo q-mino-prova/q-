@@ -10,10 +10,22 @@ const the_glyphs = {
     circle_alert: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 8v4', 'M12 16h.01'],
     circle_minus: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M8 12h8'],
     rotate: ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8', 'M3 3v5h5'],
+    copy: [
+        'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z',
+        'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
+    ],
+    arrow_down: ['M12 5v14', 'm19 12-7 7-7-7'],
+    message_circle: ['M7.9 20A9 9 0 1 0 4 16.1L2 22Z'],
 };
-/** A glyph, in the colour of its text, hidden from a screen reader. */
-export const Glyph = (props) => (_jsx("svg", { "data-part": "glyph", "data-glyph": props.glyph, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false", children: the_glyphs[props.glyph].map((d) => (_jsx("path", { d: d }, d))) }));
-/** The glyph beside a stage's words: a clock on its way, a double check delivered, an alert else. */
+/**
+ * A glyph, in the colour of its text: hidden from a screen reader beside
+ * the words that say it, or named when it stands alone (a stage in a
+ * bubble, WEB-35).
+ */
+export const Glyph = (props) => (_jsx("svg", { class: "icon", "data-glyph": props.glyph, "data-size": props.size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", focusable: "false", ...(props.named === undefined
+        ? { 'aria-hidden': 'true' }
+        : { role: 'img', 'aria-label': props.named }), children: the_glyphs[props.glyph].map((d) => (_jsx("path", { d: d }, d))) }));
+/** The glyph of a stage: a clock on its way, a double check delivered, an alert for what went wrong, a minus for what she did herself. */
 export const the_glyph_of = (stage) => {
     switch (stage.stage) {
         case 'on_its_way':

@@ -94,12 +94,20 @@ export const Slot = (props) => {
         shown.current = whole;
     }, [where]);
     const whole = where === 'on_the_whole_screen';
+    const opens_the_subject = props.opens_the_subject;
     return (_jsxs("div", { class: "slot", role: "region", "aria-label": props.label, "data-place": props.place, "data-state": where, popover: popover, ref: the_slot, children: [whole ? (_jsx(Bar, { title: props.about ?? props.label, lead: _jsx(Gesture, { kind: "quiet", shape: "its_glyph_alone", label: props.words.gives_it_back, glyph: "arrow_left", does: {
                         does: 'taps',
                         taps: () => {
                             moves('in_its_place');
                         },
-                    } }), face: props.about !== undefined && props.face_of !== undefined ? (_jsx(Face, { name: props.about, of: props.face_of })) : undefined, opens: props.opens_the_subject, end: _jsx(Corner, { label: props.words.who_has_the_screen, chain: around }) }, "bar")) : (_jsxs("div", { "data-part": "head", children: [_jsx("span", { "data-part": "label", children: props.label }), _jsx(Gesture, { kind: "quiet", label: props.words.takes_the_screen, glyph: "maximize_2", does: {
+                    } }), face: props.about !== undefined && props.face_of !== undefined ? (_jsx(Face, { name: props.about, of: props.face_of })) : undefined, opens: 
+                // Her tap on who it is about gives the screen back first: what it opens is a screen of the kernel's, under the slot.
+                opens_the_subject === undefined
+                    ? undefined
+                    : () => {
+                        moves('in_its_place');
+                        opens_the_subject();
+                    }, end: _jsx(Corner, { label: props.words.who_has_the_screen, chain: around }) }, "bar")) : (_jsxs("div", { "data-part": "head", children: [_jsx("span", { "data-part": "label", children: props.label }), _jsx(Gesture, { kind: "quiet", label: props.words.takes_the_screen, glyph: "maximize_2", does: {
                             does: 'taps',
                             taps: () => {
                                 moves('on_the_whole_screen');

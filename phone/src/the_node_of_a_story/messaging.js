@@ -40,6 +40,8 @@ export const a_phone_of_a_story = (network = 'online') => ({
     now: () => new Date(ten_in_rome),
     offline: () => network === 'offline',
     when_the_network_changes: () => () => undefined,
+    // A story's phone has no clipboard: the text is said copied.
+    copies: () => Promise.resolve(true),
 });
 /** Messaging carried with its part, on a phone of a story, as the composition root carries it (K-3). */
 export const messaging_carried = (phone = a_phone_of_a_story()) => the_parts_carried([

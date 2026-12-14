@@ -79,14 +79,19 @@ export const TheMark = (props) => {
     const title = in_its_words(app.common, words?.name, props.extension, app.common.the_mark_of);
     return (_jsx(Mark, { name: the_word_or_its_fault(app.common, words?.name, props.extension), title: title, children: props.children }));
 };
-/** How an action's course is told beside it: in progress, or how it ended in its extension's words. */
+/**
+ * How an action's course is told beside it: in progress, its wait in its
+ * extension's words where it gives them (`waits`, UX-R20: a wait is named
+ * by what it does), the kernel's else; or how it ended, in its extension's
+ * words.
+ */
 const TheCourseOfAnAction = (props) => {
     const app = the_app();
     switch (props.course.course) {
         case 'nothing_asked':
             return null;
         case 'in_progress':
-            return _jsx(Notice, { kind: "waiting", children: app.common.in_progress });
+            return (_jsx(Notice, { kind: "waiting", children: app.words(props.extension)?.waits?.[props.action] ?? app.common.in_progress }));
         case 'ended':
             return (_jsx(Notice, { kind: the_kind_of_an_end(props.course.how), children: the_words_of_an_actions_end(app.common, app.words(props.extension), props.course.how) }));
     }
@@ -112,7 +117,7 @@ export const ThePoints = (props) => {
                             taps: () => {
                                 props.taps(action);
                             },
-                        } }), _jsx(TheCourseOfAnAction, { extension: props.mark.extension, course: props.course_of(action) })] }, action))), props.mark.slots.map((slot) => (_jsx(Slot, { place: props.mark.told.place, subject: props.mark.told, label: the_word_or_its_fault(app.common, words?.slots[slot], slot), words: app.common.the_points.the_slot, ...(props.about === undefined ? {} : { about: props.about }), face_of: face_of, children: (_, where) => (_jsx(APart, { extension: props.mark.extension, point: { point: 'slot', name: slot }, told: props.mark.told, where: where })) }, slot))), props.mark.pages.length > 0 && (_jsx(List, { children: props.mark.pages.map((page) => (_jsx(Row, { glyph: "chevron_right", title: in_its_words(app.common, words?.pages[page], page, app.common.the_points.opens_the_page), opens: () => {
+                        } }), _jsx(TheCourseOfAnAction, { extension: props.mark.extension, action: action, course: props.course_of(action) })] }, action))), props.mark.slots.map((slot) => (_jsx(Slot, { place: props.mark.told.place, subject: props.mark.told, label: the_word_or_its_fault(app.common, words?.slots[slot], slot), words: app.common.the_points.the_slot, ...(props.about === undefined ? {} : { about: props.about }), face_of: face_of, opens_the_subject: props.opens_the_subject, children: (_, where) => (_jsx(APart, { extension: props.mark.extension, point: { point: 'slot', name: slot }, told: props.mark.told, where: where })) }, slot))), props.mark.pages.length > 0 && (_jsx(List, { children: props.mark.pages.map((page) => (_jsx(Row, { glyph: "chevron_right", title: in_its_words(app.common, words?.pages[page], page, app.common.the_points.opens_the_page), opens: () => {
                         props.opens(page);
                     } }, page))) }))] }));
 };

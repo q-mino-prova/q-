@@ -8,8 +8,9 @@ import { the_browser_s_phone } from "./the_phone.js";
 // component its two slots show (`shows: 'parts/the_chat.js'`), on a bond's
 // row in her contacts (`the_chat_in_my_contacts`) and on a bond's screen
 // (`the_chat`), told the bond. In its place, the chat in a line (the last
-// message, how many to read); on the whole screen, at her tap, the
-// conversation, which writes and reads. Its follows run while it is shown
+// message, when, how many to read); on the whole screen, at her tap, the
+// conversation, which writes and reads, and marks where what its line told
+// her was to read begins. Its follows run while it is shown
 // and again when it is shown again (K-4, G-2); what she is writing stays
 // while the part is drawn, in its place and on the whole screen alike (the
 // slot is never drawn anew, WEB-30). It imports Preact and its signals,
@@ -21,8 +22,12 @@ const the_bond_of = (placed) => placed.place === 'the_extension' ? undefined : p
 export const a_chat_part = (phone) => {
     const TheChat = (given) => {
         const text = useSignal('');
+        // How many of theirs its line told her were to read, kept for the conversation she opens from it.
+        const to_read = useSignal(0);
         const bond = the_bond_of(given.placed);
-        return (_jsxs(_Fragment, { children: [_jsx("style", { children: its_look }), bond === undefined ? null : given.where === 'in_its_place' ? (_jsx(TheLine, { bond: bond, door: given.door, shown: given.shown, phone: phone, on_a_row: given.placed.place === 'a_bond_in_my_contacts' })) : (_jsx(TheConversation, { bond: bond, door: given.door, shown: given.shown, phone: phone, text: text }))] }));
+        return (_jsxs(_Fragment, { children: [_jsx("style", { children: its_look }), bond === undefined ? null : given.where === 'in_its_place' ? (_jsx(TheLine, { bond: bond, door: given.door, shown: given.shown, phone: phone, on_a_row: given.placed.place === 'a_bond_in_my_contacts', tells_to_read: (how_many) => {
+                        to_read.value = how_many;
+                    } })) : (_jsx(TheConversation, { bond: bond, door: given.door, shown: given.shown, phone: phone, text: text, to_read: to_read.peek() }))] }));
     };
     return TheChat;
 };

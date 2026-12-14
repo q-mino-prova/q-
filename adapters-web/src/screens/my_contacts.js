@@ -175,6 +175,6 @@ export const MyContacts = (props) => {
                             return (_jsx(PersonRow, { of: contact.bond, name: contact.name, face: _jsx(Face, { name: contact.name, of: contact.bond, opens: {
                                         label: props.texts.open_the_card_of(contact.name),
                                         taps: opens_the_card,
-                                    } }), ...(it_has_a_slot ? {} : { opens: opens_the_card, line: the_line }), children: contact.marks.map((mark) => (_jsx(TheMark, { extension: mark.extension, children: _jsx(ThePoints, { mark: mark, about: contact.name, course_of: () => ({ course: 'nothing_asked' }), taps: () => undefined, opens: () => undefined }) }, mark.extension))) }, contact.bond));
+                                    } }), ...(it_has_a_slot ? {} : { opens: opens_the_card, line: the_line }), children: contact.marks.map((mark) => (_jsx(TheMark, { extension: mark.extension, children: _jsx(ThePoints, { mark: mark, about: contact.name, opens_the_subject: opens_the_card, course_of: () => ({ course: 'nothing_asked' }), taps: () => undefined, opens: () => undefined }) }, mark.extension))) }, contact.bond));
                         }) })), the_extensions_on_the_rows.length > 0 && (_jsx(Credit, { children: props.texts.the_lines_are_of(the_extensions_on_the_rows.map(the_name_of)) }))] })] }));
 };

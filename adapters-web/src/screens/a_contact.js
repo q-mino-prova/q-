@@ -123,7 +123,9 @@ const TheContact = (props) => {
                                             ? props.texts.renaming
                                             : props.texts.give_the_name, off: it.renaming.the_button !== 'on', waiting: it.renaming.the_button === 'renaming', does: { does: 'submits' } }), _jsx(Gesture, { kind: "quiet", label: props.texts.stop_renaming, does: taps(() => {
                                             props.happens({ happens: 'she_stops_renaming' });
-                                        }) })] })] })), it.card.introduced_as !== it.card.name && (_jsx("p", { "data-part": "introduced-as", children: props.texts.introduced_as(it.card.introduced_as) })), it.card.confirmation.state === 'awaited' && (_jsx("p", { "data-part": "the-confirmation", "data-state": "awaited", children: props.texts.the_confirmation.awaited })), _jsx(TheEndToTell, { course: the_course_for(it, { for: 'the_name' }) })] }), it.marks.map((mark) => (_jsx(TheMark, { extension: mark.extension, children: _jsx(ThePoints, { mark: mark, about: it.card.name, course_of: (action) => the_course_for(it, {
+                                        }) })] })] })), it.card.introduced_as !== it.card.name && (_jsx("p", { "data-part": "introduced-as", children: props.texts.introduced_as(it.card.introduced_as) })), it.card.confirmation.state === 'awaited' && (_jsx("p", { "data-part": "the-confirmation", "data-state": "awaited", children: props.texts.the_confirmation.awaited })), _jsx(TheEndToTell, { course: the_course_for(it, { for: 'the_name' }) })] }), it.marks.map((mark) => (_jsx(TheMark, { extension: mark.extension, children: _jsx(ThePoints, { mark: mark, about: it.card.name, 
+                    // Her card is this screen, under the slot: her tap on her name gives the screen back, and it is there.
+                    opens_the_subject: () => undefined, course_of: (action) => the_course_for(it, {
                         for: 'an_action',
                         extension: mark.extension,
                         action,
