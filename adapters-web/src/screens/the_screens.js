@@ -24,6 +24,7 @@ import { TheExtensions } from "./the_extensions.js";
 import { TheFirstFace } from "./the_first_face.js";
 import { TheHandshakeAtADistance } from "./the_handshake_at_a_distance.js";
 import { TheHandshakeInPerson } from "./the_handshake_in_person.js";
+import { TheInformation } from "./the_information.js";
 import { TheIntroduction } from "./the_introduction.js";
 import { TheServer } from "./the_server.js";
 import { TheTheme } from "./the_theme.js";
@@ -200,6 +201,9 @@ export const TheScreens = (props) => {
             goes,
             words: (extension) => props.texts.extensions[extension],
             parts: (extension, point) => (props.the_parts ?? no_part)(extension, point),
+            get the_information() {
+                return props.the_information;
+            },
         };
         return {
             way,
@@ -286,13 +290,13 @@ export const TheScreens = (props) => {
             case 'what_happened':
                 return _jsx(WhatHappened, { texts: props.texts.what_happened });
             case 'the_server':
-                return (_jsx(TheServer, { texts: props.texts.the_server, ...(props.the_relay_s_public_configuration === undefined
-                        ? {}
-                        : { its_public_configuration: props.the_relay_s_public_configuration }) }));
+                return (_jsx(TheServer, { texts: props.texts.the_server, its_public_configuration: props.the_relay_s_public_configuration }));
             case 'the_introduction':
                 return _jsx(TheIntroduction, { texts: props.texts.the_introduction, screen: screen });
             case 'the_theme':
                 return _jsx(TheTheme, { texts: props.texts.the_theme });
+            case 'the_information':
+                return (_jsx(TheInformation, { texts: props.texts.the_information, the_servers: props.texts.the_server, its_public_configuration: props.the_relay_s_public_configuration }));
         }
     };
     // The focus to the title of the screen shown, at each move of the way
@@ -314,6 +318,15 @@ export const TheScreens = (props) => {
             });
         });
     }, []);
+    // The page's title follows the screen shown (UX-R31): its own title, at each draw of it, so that the
+    // history's entries tell each other apart and a screen reader hears where she is.
+    useEffect(() => {
+        const title = the_main.current
+            ?.querySelector(':scope > div:not([hidden]) > section')
+            ?.getAttribute('aria-label');
+        if (title !== undefined && title !== null)
+            props.titles_the_page?.(title);
+    });
     const strip = root.the_strip.value?.strip;
     const why = root.does_not_open.value;
     const the_way = root.way.value;

@@ -32,12 +32,19 @@ export const TheLine = (props) => {
         case 'reading':
             return _jsx("p", { class: "the-chat", "data-where": "in_its_place", "data-state": "reading" });
         case 'none':
-            return (_jsx("p", { class: "the-chat", "data-where": "in_its_place", "data-state": "none", children: _jsx("span", { "data-part": "last", children: words.the_line.none }) }));
+            return props.on_a_row === true ? (_jsx("p", { class: "the-chat row-areas", "data-where": "on_a_row", "data-state": "none", children: _jsx("span", { "data-area": "line", children: _jsx("span", { "data-part": "words", children: words.the_line.none }) }) })) : (_jsx("p", { class: "the-chat", "data-where": "in_its_place", "data-state": "none", children: _jsx("span", { "data-part": "last", children: words.the_line.none }) }));
         case 'not_read':
             return (_jsx("p", { class: "the-chat", "data-where": "in_its_place", "data-state": "not_read", children: _jsx("span", { "data-part": "last", children: words.the_line.not_read }) }));
         case 'read': {
             const last = it.glance.the_last_message;
             const when = when_in_a_line(last.at, props.phone);
+            // On a row of her contacts the line fills the row's areas (WEB-35): the hour at the end of the
+            // first line, where the home reads it for its order; the last message on the second; what
+            // is to read at its end. [Q, C, 14 Dec 2026] (the least for U4's home: U5 draws it anew)
+            if (props.on_a_row === true) {
+                const attend = it.glance.to_read > 0 ? 'yes' : 'no';
+                return (_jsxs("p", { class: "the-chat row-areas", "data-where": "on_a_row", "data-state": "read", children: [_jsx("time", { "data-area": "meta", "data-attend": attend, dateTime: last.at, children: when }), _jsxs("span", { "data-area": "line", "data-attend": attend, children: [last.whose.whose === 'mine' && (_jsxs("span", { "data-part": "stage", "data-state": last.whose.stage.stage, children: [_jsx(Glyph, { glyph: the_glyph_of(last.whose.stage) }), _jsx("span", { class: "for-a-screen-reader", children: words.the_stages_in_a_line[last.whose.stage.stage] })] })), _jsx("span", { "data-part": "words", children: last.text })] }), it.glance.to_read > 0 && (_jsx("span", { "data-area": "end", children: _jsxs("span", { class: "badge", "data-kind": "to_attend", "data-shape": "count", children: [_jsx("span", { "aria-hidden": "true", children: it.glance.to_read > 99 ? '99+' : String(it.glance.to_read) }), _jsx("span", { class: "for-a-screen-reader", children: words.the_line.to_read(it.glance.to_read) })] }) }))] }));
+            }
             return (_jsxs("p", { class: "the-chat", "data-where": "in_its_place", "data-state": "read", "data-to-read": it.glance.to_read > 0 ? 'some' : 'none', children: [_jsxs("span", { "data-part": "last", children: [last.whose.whose === 'mine' && _jsxs("span", { "data-part": "who", children: [words.the_line.mine, " "] }), last.text] }), ' ', _jsxs("span", { "data-part": "side", children: [last.whose.whose === 'mine' && (_jsxs(_Fragment, { children: [_jsxs("span", { "data-part": "stage", "data-state": last.whose.stage.stage, children: [_jsx(Glyph, { glyph: the_glyph_of(last.whose.stage) }), words.the_stages_in_a_line[last.whose.stage.stage]] }), ' '] })), it.glance.to_read > 0 && (_jsxs(_Fragment, { children: [_jsx("span", { "data-part": "to-read", children: words.the_line.to_read(it.glance.to_read) }), ' '] })), _jsx("time", { dateTime: last.at, children: when })] })] }));
         }
     }

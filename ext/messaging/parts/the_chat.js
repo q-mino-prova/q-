@@ -22,7 +22,7 @@ export const a_chat_part = (phone) => {
     const TheChat = (given) => {
         const text = useSignal('');
         const bond = the_bond_of(given.placed);
-        return (_jsxs(_Fragment, { children: [_jsx("style", { children: its_look }), bond === undefined ? null : given.where === 'in_its_place' ? (_jsx(TheLine, { bond: bond, door: given.door, shown: given.shown, phone: phone })) : (_jsx(TheConversation, { bond: bond, door: given.door, shown: given.shown, phone: phone, text: text }))] }));
+        return (_jsxs(_Fragment, { children: [_jsx("style", { children: its_look }), bond === undefined ? null : given.where === 'in_its_place' ? (_jsx(TheLine, { bond: bond, door: given.door, shown: given.shown, phone: phone, on_a_row: given.placed.place === 'a_bond_in_my_contacts' })) : (_jsx(TheConversation, { bond: bond, door: given.door, shown: given.shown, phone: phone, text: text }))] }));
     };
     return TheChat;
 };

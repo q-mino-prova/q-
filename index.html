@@ -2,7 +2,7 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-tCrZalTKJ5R5wjoh4pUEITNMPKiN5OQQl7n+MhXPthU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://relay.cumino.aleclofabbro.it wss://auth.nostr1.com wss://nip17.com wss://nos.lol; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-TnZI2hNFzjAYLkKF4cxW97WcnW++t2w47eOTHFdNOzI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://relay.cumino.aleclofabbro.it wss://auth.nostr1.com wss://nip17.com wss://nos.lol; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <script type="importmap">{
   "imports": {
     "@noble/curves/secp256k1.js": "./vendor/@noble/curves/secp256k1.js",
@@ -95,10 +95,12 @@
     "@q-mino/domains/ui/an_extension/_dsl.ts": "./domains/src/ui/an_extension/_dsl.js",
     "@q-mino/domains/ui/an_invitation/_dsl.ts": "./domains/src/ui/an_invitation/_dsl.js",
     "@q-mino/domains/ui/my_contacts/_dsl.ts": "./domains/src/ui/my_contacts/_dsl.js",
+    "@q-mino/domains/ui/my_contacts/_value.ts": "./domains/src/ui/my_contacts/_value.js",
     "@q-mino/domains/ui/the_extensions/_dsl.ts": "./domains/src/ui/the_extensions/_dsl.js",
     "@q-mino/domains/ui/the_first_face/_dsl.ts": "./domains/src/ui/the_first_face/_dsl.js",
     "@q-mino/domains/ui/the_handshake_at_a_distance/_dsl.ts": "./domains/src/ui/the_handshake_at_a_distance/_dsl.js",
     "@q-mino/domains/ui/the_handshake_in_person/_dsl.ts": "./domains/src/ui/the_handshake_in_person/_dsl.js",
+    "@q-mino/domains/ui/the_information/_dsl.ts": "./domains/src/ui/the_information/_dsl.js",
     "@q-mino/domains/ui/the_introduction/_dsl.ts": "./domains/src/ui/the_introduction/_dsl.js",
     "@q-mino/domains/ui/the_server/_dsl.ts": "./domains/src/ui/the_server/_dsl.js",
     "@q-mino/domains/ui/the_theme/_dsl.ts": "./domains/src/ui/the_theme/_dsl.js",
@@ -250,6 +252,7 @@
     <link rel="modulepreload" href="./adapters-web/src/screens/the_handshake_at_a_distance.js" />
     <link rel="modulepreload" href="./adapters-web/src/screens/the_handshake_in_person.js" />
     <link rel="modulepreload" href="./adapters-web/src/screens/the_history.js" />
+    <link rel="modulepreload" href="./adapters-web/src/screens/the_information.js" />
     <link rel="modulepreload" href="./adapters-web/src/screens/the_introduction.js" />
     <link rel="modulepreload" href="./adapters-web/src/screens/the_screens.js" />
     <link rel="modulepreload" href="./adapters-web/src/screens/the_server.js" />
@@ -749,6 +752,12 @@
     <link rel="modulepreload" href="./domains/src/ui/the_handshake_in_person/_value.js" />
     <link rel="modulepreload" href="./domains/src/ui/the_handshake_in_person/dsl.js" />
     <link rel="modulepreload" href="./domains/src/ui/the_handshake_in_person/value.js" />
+    <link rel="modulepreload" href="./domains/src/ui/the_information/_dsl.js" />
+    <link rel="modulepreload" href="./domains/src/ui/the_information/_scope_dsl.js" />
+    <link rel="modulepreload" href="./domains/src/ui/the_information/_scope_value.js" />
+    <link rel="modulepreload" href="./domains/src/ui/the_information/_value.js" />
+    <link rel="modulepreload" href="./domains/src/ui/the_information/dsl.js" />
+    <link rel="modulepreload" href="./domains/src/ui/the_information/value.js" />
     <link rel="modulepreload" href="./domains/src/ui/the_introduction/_dsl.js" />
     <link rel="modulepreload" href="./domains/src/ui/the_introduction/_scope_dsl.js" />
     <link rel="modulepreload" href="./domains/src/ui/the_introduction/_scope_value.js" />
@@ -918,6 +927,7 @@
     <link rel="modulepreload" href="./phone/src/texts/screens/the_first_face.js" />
     <link rel="modulepreload" href="./phone/src/texts/screens/the_handshake_at_a_distance.js" />
     <link rel="modulepreload" href="./phone/src/texts/screens/the_handshake_in_person.js" />
+    <link rel="modulepreload" href="./phone/src/texts/screens/the_information.js" />
     <link rel="modulepreload" href="./phone/src/texts/screens/the_introduction.js" />
     <link rel="modulepreload" href="./phone/src/texts/screens/the_server.js" />
     <link rel="modulepreload" href="./phone/src/texts/screens/the_theme.js" />

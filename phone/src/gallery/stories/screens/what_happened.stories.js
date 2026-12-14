@@ -6,7 +6,7 @@ import * as user_value from '@q-mino/domains/user/_value.ts';
 import * as activities_value from '@q-mino/domains/user/activities/_value.ts';
 import { ten_in_rome } from "../../../the_node_of_a_story/index.js";
 import { AScreenStory } from "../../a_screen_story.js";
-import { anna, opens_an_entry, ping_pong, words } from "./fixtures_a.js";
+import { anna, opens_what_happened as opens_it, ping_pong, words } from "./fixtures_a.js";
 export default { title: 'Screens/What happened', component: TheScreens };
 const the_kernel_s_letter = user_value.a_held_letter.parse({
     whose: { of: 'the_kernel', office: 'bonds' },
@@ -37,9 +37,8 @@ const with_news = {
         { happened: 'an_extension_fell', extension: 'ping_pong', fall: 'the_first' },
     ],
 };
-const opens_what_happened = async (hand) => {
-    await opens_an_entry(hand, words.my_contacts.the_entries.what_happened);
-};
+/** By the bell of the bar of her contacts. */
+const opens_what_happened = (hand) => opens_it(hand);
 const sends_the_ping_again = async (hand) => {
     await hand.until_it_says(words.what_happened.the_activities.rename_a_bond);
     hand.taps(words.what_happened.the_news.send_it_again);

@@ -1,11 +1,11 @@
 import { Fragment as _Fragment, jsx as _jsx } from "preact/jsx-runtime";
 // The app around the screens (PWA-2, WEB-8, WEB-10, WEB-11; WEB-29): its cases before
-// the screens, those after a stop and the storage told, its foot (the about) in each,
+// the screens, those after a stop, the storage told once in a notice she closes (UX-R11),
 // and the update proposed (`phone/test/screens/the_app.test.tsx`, `the_opening.test.tsx`).
 import { useRef } from 'preact/hooks';
 import { App } from "../../../App.js";
 import { TheUpdateProposed } from "../../../UpdatePrompt.js";
-import { a_node_of_test } from "../../../the_node_of_a_story/index.js";
+import { a_memory_of_a_story, a_node_of_test } from "../../../the_node_of_a_story/index.js";
 import { a_play_starts } from "../../the_plays.js";
 const a_while = (ms) => new Promise((resolve) => {
     setTimeout(resolve, ms);
@@ -13,11 +13,12 @@ const a_while = (ms) => new Promise((resolve) => {
 /** The app, started as the story says; none of its wiring does anything else. The page waits a moment, for the start to be drawn. */
 const AnAppStory = (props) => {
     const waited = useRef(false);
+    const keeps = useRef(a_memory_of_a_story(props.kept));
     if (!waited.current) {
         waited.current = true;
         a_play_starts(a_while(200));
     }
-    return (_jsx(App, { starts: () => props.start, screens: () => _jsx(_Fragment, {}), reopens: () => undefined, clears_the_data: () => Promise.resolve() }));
+    return (_jsx(App, { starts: () => props.start, screens: () => _jsx(_Fragment, {}), keeps: () => keeps.current, reopens: () => undefined, clears_the_data: () => Promise.resolve() }));
 };
 /** A start that never ends: the app is opening. */
 const never = new Promise(() => undefined);
@@ -87,6 +88,10 @@ export const the_storage_best_effort = {
 };
 export const the_storage_not_told = {
     render: () => _jsx(AnAppStory, { start: a_node_running('not_told', new Promise(() => undefined)) }),
+};
+/** She closed the notice at an earlier start (kept under the key the app writes), the browser says the same: not told again. */
+export const the_storage_told_already = {
+    render: () => (_jsx(AnAppStory, { start: a_node_running('best_effort', new Promise(() => undefined)), kept: { 'cumino.told.the_storage': 'best_effort' } })),
 };
 export const the_update_proposed = {
     render: () => _jsx(TheUpdateProposed, { updates: () => undefined, later: () => undefined }),

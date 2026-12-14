@@ -43,6 +43,15 @@ export const after = (state, happens) => {
         case 'she_declines':
         case 'she_goes_back':
             return _ui.dsl.it_goes(state, { goes: 'back' });
+        case 'she_opens_the_contact':
+            return state.step.step === 'accepted'
+                ? _ui.dsl.it_goes(state, {
+                    goes: 'to_a_screen',
+                    screen: { screen: 'a_contact', bond: state.step.bond },
+                })
+                : _ui.dsl.it_stays(state);
+        case 'she_goes_to_her_contacts':
+            return _ui.dsl.it_goes(state, { goes: 'to_the_start' });
         case 'what_it_asked_ended':
             return _ui.dsl.it_stays(ended(state, happens.activity_id));
     }
@@ -98,13 +107,15 @@ export const what_it_shows = (state, given) => {
         return { shows: 'the_invitation_no_longer_holds', introduced_as, how: prepared.how };
     if (step.opened === undefined)
         return { shows: 'on_its_way', introduced_as };
-    return after_the_opening(introduced_as, course_of(step.opened.asked));
+    return after_the_opening(step.bond, introduced_as, course_of(step.opened.asked));
 };
-const after_the_opening = (introduced_as, opened) => {
+const after_the_opening = (bond, introduced_as, opened) => {
     if (opened.course !== 'ended')
         return { shows: 'on_its_way', introduced_as };
     const how = opened.how;
-    return how.ended === 'done' || how.ended === 'done_already'
-        ? { shows: 'bonded', introduced_as, already: how.ended === 'done_already' }
+    if (how.ended === 'done')
+        return { shows: 'bonded', bond, introduced_as, already: false };
+    return how.ended === 'done_already'
+        ? { shows: 'bonded', introduced_as, already: true }
         : { shows: 'the_invitation_no_longer_holds', introduced_as, how };
 };

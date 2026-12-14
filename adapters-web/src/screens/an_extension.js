@@ -1,8 +1,8 @@
-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "preact/jsx-runtime";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "preact/jsx-runtime";
 import * as an_extension from '@q-mino/domains/ui/an_extension/_dsl.ts';
-import { Card, Gesture, Notice, Screen } from "../design/index.js";
+import { Details, Flaw, Gesture, Notice, Screen, Sheet, Switch } from "../design/index.js";
 import { a_screen, kept, what_it_is_given } from "./a_screen.js";
-import { Back, TheCourse, TheMark, ThePoints } from "./parts.js";
+import { Back, TheEndToTell, TheMark, ThePoints } from "./parts.js";
 import { in_its_words, the_app, the_word_or_its_fault, what_it_asked_now, } from "./the_app.js";
 import { TheNews } from "./what_happened.js";
 /** The plural of a point, as an extension's words name its labels (EXT-16). */
@@ -28,8 +28,8 @@ const the_words_of_what_it_asks = (texts, common, words, asks) => {
             return texts.what_it_asks[asks.asks];
     }
 };
-/** How much the gesture the screen allows weighs: the one that leads on is the primary; deactivating, or waiting, steps aside. */
-const the_weight_of = (may) => may === 'activate' || may === 'accept_the_new_manifest' ? 'primary' : 'secondary';
+/** What the kernel cannot fence (USR-7): told apart from what the extension asks, in the sign of a flaw (UX-R18). */
+const it_is_a_flaw = (asks) => asks.asks === 'all_that_cumino_reaches' || asks.asks === 'its_parts_act_with_no_tap';
 const nothing_asked = { course: 'nothing_asked' };
 /** The course of its activation or deactivation, the last she asked. */
 /** The course of the last activity of an action of its mark (UI-3). */
@@ -41,8 +41,10 @@ const the_course_of_its_state = (shown) => shown.courses
 export const AnExtension = (props) => {
     const app = the_app();
     const extension = kept(() => props.screen.extension);
+    // Opened from the home's proposal (UX-R9), its notice is open already.
+    const the_notice_at_first = kept(() => props.screen.the_notice === 'open' ? 'open' : 'closed');
     const screen = a_screen(app, {
-        at_the_start: () => an_extension.at_the_start(extension),
+        at_the_start: () => an_extension.at_the_start(extension, the_notice_at_first),
         after: an_extension.after,
         told_the_end: (ended) => ended,
     });
@@ -89,14 +91,24 @@ export const AnExtension = (props) => {
     const taps = (does) => ({ does: 'taps', taps: does });
     const the_notice_title = manifest === undefined
         ? undefined
-        : in_its_words(app.common, app.words(manifest.name)?.name, manifest.name, (name) => props.texts.the_notice(name, manifest.version));
-    return (_jsxs(Screen, { title: props.texts.title, state: shown?.shows, back: _jsx(Back, { onBack: () => {
+        : in_its_words(app.common, app.words(manifest.name)?.name, manifest.name, props.texts.the_notice);
+    return (_jsxs(Screen, { title: shown?.shows === 'the_extension'
+            ? the_word_or_its_fault(app.common, app.words(shown.extension)?.name, shown.extension)
+            : props.texts.title, state: shown?.shows, back: _jsx(Back, { onBack: () => {
                 screen.happens({ happens: 'she_goes_back' });
-            } }), children: [shown?.shows === 'no_such_extension' && (_jsx(Notice, { kind: "information", children: props.texts.no_such_extension })), shown?.shows === 'the_extension' && (_jsxs(_Fragment, { children: [_jsxs(Card, { title: the_word_or_its_fault(app.common, app.words(shown.extension)?.name, shown.extension), children: [_jsxs("p", { "data-part": "the-state", "data-state": shown.is, children: [_jsx("small", { children: props.texts.the_version(shown.version) }), ' ', _jsx("small", { children: props.texts.is[shown.is] })] }), _jsx("div", { "data-part": "gestures", children: _jsx("div", { "data-part": "may", "data-state": shown.may, children: _jsx(Gesture, { kind: the_weight_of(shown.may), label: props.texts.may[shown.may], off: shown.may === 'wait', does: taps(() => {
-                                            may(shown);
-                                        }) }) }) }), _jsx(TheCourse, { course: the_course_of_its_state(shown) })] }), shown.the_notice !== undefined && (_jsxs(Card, { ...(the_notice_title === undefined ? {} : { title: the_notice_title }), children: [_jsx("ol", { children: shown.the_notice.map((asks, index) => (_jsx("li", { children: the_words_of_what_it_asks(props.texts, app.common, app.words(shown.extension), asks) }, index))) }), _jsxs("div", { "data-part": "gestures", children: [_jsx(Gesture, { kind: "primary", label: props.texts.accept, does: taps(accepts) }), _jsx(Gesture, { kind: "secondary", label: props.texts.do_not_accept, does: taps(() => {
-                                            screen.happens({ happens: 'she_does_not_accept' });
-                                        }) })] })] })), _jsxs(TheMark, { extension: shown.extension, children: [shown.mark.points !== undefined && (_jsx(ThePointsOfItsMark, { shown: shown, points: shown.mark.points, happens: screen.happens })), shown.mark.held_letters.length + shown.mark.happened.length > 0 ? (_jsx(TheNews, { texts: props.texts.the_news, held_letters: shown.mark.held_letters, happened: shown.mark.happened, sends_again: (held) => {
+            } }), children: [shown?.shows === 'no_such_extension' && (_jsx(Notice, { kind: "information", children: props.texts.no_such_extension })), shown?.shows === 'the_extension' && (_jsxs(_Fragment, { children: [_jsxs("div", { "data-part": "the-extension", children: [app.words(shown.extension)?.what_it_is_for !== undefined && (_jsx("p", { "data-part": "what-it-is-for", children: app.words(shown.extension)?.what_it_is_for })), _jsx("div", { "data-part": "may", "data-state": shown.may, children: shown.may === 'accept_the_new_manifest' ? (_jsxs(_Fragment, { children: [_jsx("p", { "data-part": "the-state", "data-state": shown.is, children: props.texts.is[shown.is] }), _jsx(Gesture, { kind: "primary", label: props.texts.may[shown.may], does: taps(() => {
+                                                may(shown);
+                                            }) })] })) : (_jsx(Switch, { label: props.texts.is[shown.is], detail: shown.may === 'wait'
+                                        ? props.texts.may.wait
+                                        : props.texts.turned[shown.is === 'active' ? 'off' : 'on'], on: shown.is === 'active', turns: () => {
+                                        may(shown);
+                                    } })) }), _jsx(TheEndToTell, { course: the_course_of_its_state(shown) }), _jsx(Details, { title: props.texts.the_details, children: _jsx("p", { "data-part": "the-version", children: props.texts.the_version(shown.version) }) })] }), shown.the_notice !== undefined && (_jsxs(Sheet, { title: the_notice_title ?? props.texts.title, closes: () => {
+                            screen.happens({ happens: 'she_does_not_accept' });
+                        }, gestures: _jsxs(_Fragment, { children: [_jsx(Gesture, { kind: "primary", label: props.texts.accept, does: taps(accepts) }), _jsx(Gesture, { kind: "quiet", label: props.texts.do_not_accept, does: taps(() => {
+                                        screen.happens({ happens: 'she_does_not_accept' });
+                                    }) })] }), children: [_jsx("ul", { "data-part": "what-it-asks", children: shown.the_notice
+                                    .filter((asks) => !it_is_a_flaw(asks))
+                                    .map((asks, index) => (_jsx("li", { children: the_words_of_what_it_asks(props.texts, app.common, app.words(shown.extension), asks) }, index))) }), shown.the_notice.some(it_is_a_flaw) && (_jsx(Flaw, { title: props.texts.what_cumino_cannot_guarantee, children: _jsx("ul", { "data-part": "the-flaws", children: shown.the_notice.filter(it_is_a_flaw).map((asks, index) => (_jsx("li", { children: the_words_of_what_it_asks(props.texts, app.common, app.words(shown.extension), asks) }, index))) }) }))] })), _jsxs(TheMark, { extension: shown.extension, children: [shown.mark.points !== undefined && (_jsx(ThePointsOfItsMark, { shown: shown, points: shown.mark.points, happens: screen.happens })), shown.mark.held_letters.length + shown.mark.happened.length > 0 ? (_jsx(TheNews, { texts: props.texts.the_news, held_letters: shown.mark.held_letters, happened: shown.mark.happened, sends_again: (held) => {
                                     screen.happens({
                                         happens: 'she_sends_a_letter_again',
                                         held,
@@ -109,7 +121,7 @@ export const AnExtension = (props) => {
                                         because,
                                         asked: what_it_asked_now(app.device),
                                     });
-                                } })) : (_jsx("p", { children: props.texts.no_news }))] })] }))] }));
+                                } })) : (shown.mark.points === undefined && _jsx("p", { children: props.texts.no_news }))] })] }))] }));
 };
 /** The points of its mark on its own screen, and her gestures on them. */
 const ThePointsOfItsMark = (props) => {

@@ -3,7 +3,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "preact/jsx-runtime";
 // button off with no name, making while the face is made. Since the MVP's part 2
 // drawn with the design's components (WEB-29).
 import * as the_first_face from '@q-mino/domains/ui/the_first_face/_dsl.ts';
-import { Field, Gesture, Screen } from "../design/index.js";
+import { Face, Field, Gesture, Logotype, Screen } from "../design/index.js";
 import { a_screen, what_it_is_given } from "./a_screen.js";
 import { TheCourse } from "./parts.js";
 import { the_app, what_it_asked_now } from "./the_app.js";
@@ -20,18 +20,18 @@ export const TheFirstFace = (props) => {
     const it = state === undefined || read === undefined
         ? undefined
         : the_first_face.what_it_shows(state, read.given);
-    return (_jsx(Screen, { title: props.texts.title, state: it?.the_button, children: it !== undefined && (_jsxs("form", { onSubmit: (event) => {
+    return (_jsx(Screen, { title: props.texts.title, state: it?.the_button, bar: _jsxs("header", { "data-part": "the-welcome", children: [_jsx(Logotype, { size: "medium", named: props.texts.title }), _jsx("p", { children: props.texts.what_cumino_is })] }), children: it !== undefined && (_jsxs("form", { "data-part": "her-name", onSubmit: (event) => {
                 event.preventDefault();
                 screen.happens({
                     happens: 'she_makes_the_face',
                     asked: what_it_asked_now(app.device),
                     face: app.device.draws_an_id(),
                 });
-            }, children: [_jsx(Field, { label: props.texts.your_name, name: "name", holds: {
+            }, children: [_jsx("h1", { tabIndex: -1, children: props.texts.what_is_your_name }), _jsx("p", { "data-part": "what-a-face-is", children: props.texts.what_a_face_is }), _jsx("div", { "data-part": "her-face", children: _jsx(Face, { name: it.name, of: it.name.trim(), size: "large" }) }), _jsx(Field, { label: props.texts.your_name, name: "name", holds: {
                         holds: 'the_screens',
                         value: it.name,
                         types: (name) => {
                             screen.happens({ happens: 'she_types_the_name', name });
                         },
-                    } }), _jsx("div", { "data-part": "gestures", children: _jsx(Gesture, { kind: "primary", label: it.the_button === 'making' ? props.texts.making : props.texts.make_it, off: it.the_button !== 'on', does: { does: 'submits' } }) }), _jsx(TheCourse, { course: it.course })] })) }));
+                    } }), _jsx("div", { "data-part": "gestures", children: _jsx(Gesture, { kind: "primary", label: it.the_button === 'making' ? props.texts.making : props.texts.make_it, off: it.the_button !== 'on', waiting: it.the_button === 'making', does: { does: 'submits' } }) }), _jsx(TheCourse, { course: it.course })] })) }));
 };

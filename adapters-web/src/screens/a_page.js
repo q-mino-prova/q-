@@ -22,7 +22,7 @@ export const APage = (props) => {
     const state = screen.state.value;
     const read = given.value;
     const shown = state === undefined || read === undefined ? undefined : a_page.what_it_shows(state, read.given);
-    return (_jsxs(Screen, { title: props.texts.title, state: shown?.shows, back: _jsx(Back, { onBack: () => {
+    return (_jsxs(Screen, { title: app.words(opened.extension)?.pages[opened.page] ?? props.texts.title, state: shown?.shows, back: _jsx(Back, { onBack: () => {
                 screen.happens({ happens: 'she_goes_back' });
             } }), end: shown?.shows === 'the_part' && (_jsx(Corner, { label: app.common.the_points.the_slot.who_has_the_screen, chain: [
                 the_word_or_its_fault(app.common, app.words(shown.extension)?.name, shown.extension),

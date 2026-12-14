@@ -2,7 +2,9 @@ import { jsx as _jsx } from "preact/jsx-runtime";
 // An invitation (UI-5; WEB-29): each case of the screen, over her contacts, as the link
 // opened at the start and her gestures reach it (`phone/test/screens/an_invitation.test.tsx`).
 import { TheScreens } from '@q-mino/adapters-web/screens';
+import * as ui_value from '@q-mino/domains/ui/_value.ts';
 import { texts } from "../../../texts/index.js";
+import { ten_in_rome } from "../../../the_node_of_a_story/index.js";
 import { AScreenStory } from "../../a_screen_story.js";
 import { anna, anna_s_ticket_for, luca_s_link } from "./fixtures_b.js";
 const invitation = texts.screens.an_invitation;
@@ -42,7 +44,40 @@ export const bonded = {
     render: () => (_jsx(AScreenStory, { holds: anna, a_link: luca_s_link, plays: async (hand) => {
             await her_ticket_is_ready(hand);
             hand.node.ends('G3', { ended: 'done', said: { event: 'you_are_bonded', payload: {} } });
+            // Bonded: both ways out, «Apri il contatto» and «Vai ai contatti» (UX-R12).
             await hand.until_it_says(invitation.bonded('Luca'));
+            await hand.until_it_says(invitation.to_my_contacts);
+        } })),
+};
+/** Bonded, then «Apri il contatto»: his card, over the invitation (the contact is the bond she accepted on, G1). */
+export const bonded_then_the_contact_opened = {
+    render: () => (_jsx(AScreenStory, { holds: anna, a_link: luca_s_link, plays: async (hand) => {
+            await her_ticket_is_ready(hand);
+            const the_card = ui_value.a_contact_card.parse({
+                bond: 'G1',
+                name: 'Luca',
+                introduced_as: 'Luca',
+                confirmation: { state: 'awaited' },
+                handshake: { way: 'at_a_distance', at: ten_in_rome },
+                their_relays: [],
+            });
+            hand.node.comes_to_hold((now) => ({
+                ...now,
+                contacts: [
+                    ui_value.a_contact_seen.parse({
+                        bond: 'G1',
+                        name: 'Luca',
+                        introduced_as: 'Luca',
+                        confirmation: { state: 'awaited' },
+                        handshake_at: ten_in_rome,
+                    }),
+                ],
+                cards: [the_card],
+            }));
+            hand.node.ends('G3', { ended: 'done', said: { event: 'you_are_bonded', payload: {} } });
+            await hand.until_it_says(invitation.open_the_contact);
+            hand.taps(invitation.open_the_contact);
+            await hand.until(() => hand.shown().querySelector('[data-part="the-profile"]') !== null);
         } })),
 };
 export const his_ticket_no_longer_holds = {

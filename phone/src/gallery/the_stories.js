@@ -38,6 +38,7 @@ import * as the_first_face from "./stories/screens/the_first_face.stories.js";
 import * as the_server from "./stories/screens/the_server.stories.js";
 import * as the_theme from "./stories/screens/the_theme.stories.js";
 import * as the_introduction from "./stories/screens/the_introduction.stories.js";
+import * as the_information from "./stories/screens/the_information.stories.js";
 import * as my_contacts from "./stories/screens/my_contacts.stories.js";
 import * as a_contact from "./stories/screens/a_contact.stories.js";
 import * as the_chat from "./stories/screens/the_chat.stories.js";
@@ -66,6 +67,7 @@ const the_screens = [
     a_page,
     what_happened,
     the_theme,
+    the_information,
     the_strip,
 ];
 export const the_files = [

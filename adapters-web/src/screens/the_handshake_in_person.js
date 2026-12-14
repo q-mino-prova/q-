@@ -180,7 +180,7 @@ export const TheHandshakeInPerson = (props) => {
                                 screen.happens({ happens: 'she_puts_her_qr_away' });
                             }) }) })] })), it?.shows === 'opening_their_ticket' && (_jsx(Notice, { kind: "waiting", children: props.texts.opening_their_ticket(it.introduced_as) })), it?.shows === 'bonded' && (_jsxs(_Fragment, { children: [_jsx(Notice, { kind: "done", children: the_words_of_a_bond_made(props.texts, it) }), _jsxs("div", { "data-part": "gestures", children: [_jsx(Gesture, { kind: "primary", label: props.texts.open_the_contact, does: taps(() => {
                                     screen.happens({ happens: 'she_opens_the_contact' });
-                                }) }), _jsx(Gesture, { kind: "secondary", label: props.texts.shake_another_hand, does: taps(() => {
+                                }) }), _jsx(Gesture, { kind: "quiet", label: props.texts.shake_another_hand, does: taps(() => {
                                     a_new_ticket('she_shakes_another_hand');
                                 }) })] })] })), it?.shows === 'their_ticket_cannot_be_opened' && (_jsxs(_Fragment, { children: [_jsx(Notice, { kind: "fault", children: props.texts.their_ticket_cannot_be_opened(it.introduced_as) }), _jsx(Notice, { kind: the_kind_of_an_end(it.how), children: the_words_of_an_end(app.common, it.how) }), _jsx("p", { children: props.texts.scan_again }), _jsx(WhileSheScans, { link: link, camera: it.camera, turn: it.turn, onTurn: turns_the_camera, texts: props.texts })] })), _jsx(Viewfinder, { hidden: !scanning, children: _jsx("video", { ref: the_video, muted: true, playsInline: true, hidden: !scanning }) })] }));
 };

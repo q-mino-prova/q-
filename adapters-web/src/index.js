@@ -5,7 +5,7 @@ export { ids_drawn_at_random, the_bytes_of_an_id, } from "./randomness/index.js"
 export { her_node_over, } from "./her_node/index.js";
 export { the_link_of_a_ticket, the_ticket_in_a_link, the_mark_of_a_ticket, } from "./ticket_link/index.js";
 export { the_fragment_of_a_view, the_mark_of_a_view, the_view_in_a_fragment, the_view_in_a_link, the_way_to_a_view, } from "./view_link/index.js";
-export { the_key_of_the_theme, the_scheme_of, the_theme_on_the_page, } from "./theme/index.js";
+export { the_key_of_the_theme, the_scheme_of, the_theme_on_the_page, the_key_of_the_size_of_the_text, the_size_of_the_text_on_the_page, the_sizes_of_the_text, } from "./theme/index.js";
 export { the_qr_of, the_svg_of, the_texts_seen, the_text_in, the_bytes_a_qr_holds, a_look_every, } from "./qr/index.js";
 export { scan_with_a_camera, the_camera, open_a_camera, why_not_on, the_constraints_of, } from "./camera/index.js";
 export { save_a_file, pick_a_file, a_saved_file_s_minute, } from "./files/index.js";

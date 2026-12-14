@@ -68,16 +68,13 @@ const bruno_s_chat_answered = {
 const the_chat = (props) => {
     const chats = the_chats_of_a_story(props.chats);
     return (_jsx(AScreenStory, { holds: anna_with(props.contacts), parts: messaging_carried(a_phone_of_a_story(props.network ?? 'online')), answers: chats.answers, plays: async (hand) => {
-            await hand.until(() => hand
-                .shown()
-                .querySelector('.the-chat[data-where="in_its_place"]:not([data-state="reading"])') !==
-                null);
+            await hand.until(() => hand.shown().querySelector('.the-chat:not([data-state="reading"])') !== null);
             await props.plays?.(hand);
         } }));
 };
 /** She takes the chat on a contact's row to the whole screen, and waits for the conversation. */
 const opens_the_conversation_of = async (hand, name) => {
-    const row = [...hand.shown().querySelectorAll('li.row')].find((li) => li.querySelector('[data-part="title"]')?.textContent === name);
+    const row = [...hand.shown().querySelectorAll('li.person-row')].find((li) => li.querySelector(':scope > [data-part="title"]')?.textContent === name);
     const gesture = row?.querySelector('.slot [data-part="head"] .gesture');
     if (gesture === undefined || gesture === null)
         throw new Error(`no chat on the row of ${name}`);
@@ -152,8 +149,9 @@ export const a_contact_s_screen = {
         contacts: [bruno],
         chats: [bruno_s_chat],
         plays: async (hand) => {
-            hand.taps('Bruno');
-            await hand.until(() => hand.shown().querySelector('h2')?.textContent === 'Bruno' &&
+            // Bruno's row holds the chat's slot: his face opens his card.
+            hand.taps_the_face_of('Bruno');
+            await hand.until(() => hand.shown().querySelector('h1')?.textContent === 'Bruno' &&
                 hand
                     .shown()
                     .querySelector('.slot[data-place="a_bond"] .the-chat[data-state="read"]') !== null);

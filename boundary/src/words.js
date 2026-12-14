@@ -15,9 +15,16 @@ import { a_name } from "./values.js";
 // texts are in its document, the extension's too.
 /** A label of an extension's point (an action, a slot, a page), or its name: short, drawn on a gesture or a title. */
 const a_label = z.string().min(1).max(64);
-/** The words of an extension in one language: its name, its points' labels and its own events' words, each by its name in the manifest. */
+/**
+ * The words of an extension in one language: its name, its points' labels
+ * and its own events' words, each by its name in the manifest; and, where
+ * it gives one, a sentence of what it is for (UX-R18), which the kernel
+ * shows where she meets the extension before she turns it on (the list of
+ * the extensions, the proposal on her home). [Q, C, 14 Dec 2026]
+ */
 export const the_words_of_an_extension = z.strictObject({
     name: a_label,
+    what_it_is_for: z.string().min(1).max(160).optional(),
     actions: z.record(a_name, a_label),
     slots: z.record(a_name, a_label),
     pages: z.record(a_name, a_label),

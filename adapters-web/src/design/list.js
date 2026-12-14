@@ -10,7 +10,7 @@ export const Row = (props) => {
 export const PersonRow = (props) => {
     const opens = props.opens;
     const attend = props.attend === true ? 'yes' : 'no';
-    return (_jsxs("li", { class: "person-row", children: [_jsx("span", { "data-part": "lead", children: props.face }), opens === undefined ? (_jsx("span", { "data-part": "title", children: props.name })) : (_jsx("button", { type: "button", "data-part": "title", onClick: () => {
+    return (_jsxs("li", { class: "person-row", "data-of": props.of, children: [_jsx("span", { "data-part": "lead", children: props.face }), opens === undefined ? (_jsx("span", { "data-part": "title", children: props.name })) : (_jsx("button", { type: "button", "data-part": "title", onClick: () => {
                     opens();
                 }, children: props.name })), props.meta !== undefined && (_jsx("span", { "data-part": "meta", "data-attend": attend, children: props.meta })), props.line !== undefined && (_jsx("span", { "data-part": "line", "data-attend": attend, children: props.line })), props.end !== undefined && _jsx("span", { "data-part": "end", children: props.end }), props.children] }));
 };

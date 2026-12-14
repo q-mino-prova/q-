@@ -188,3 +188,27 @@ export const a_device_of_test = (ids, scans = () => Promise.resolve({ is: 'missi
         the_navigator,
     };
 };
+/** The size of the text of a story (WEB-34): what the page holds, read and chosen as it is, recording what was chosen. */
+export const a_size_of_the_text_of_test = (at_the_start = 'as_it_is') => {
+    let now = at_the_start;
+    let chosen = [];
+    return {
+        reads: () => now,
+        chooses: (size) => {
+            now = size;
+            chosen = [...chosen, size];
+        },
+        chosen: () => chosen,
+    };
+};
+/** A memory of a story: empty, or holding what the story gives. */
+export const a_memory_of_a_story = (at_the_start = {}) => {
+    const held = new Map(Object.entries(at_the_start));
+    return {
+        getItem: (key) => held.get(key) ?? null,
+        setItem: (key, value) => {
+            held.set(key, value);
+        },
+        holds: () => Object.fromEntries(held),
+    };
+};

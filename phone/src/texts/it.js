@@ -18,10 +18,10 @@ export const texts = {
         closed_for_a_new_release: 'Una versione nuova di Cumino si è aperta in un’altra scheda: questa si è chiusa.',
         reload: 'Riapri',
         it_does_not_start: 'Cumino non parte.',
-        an_extension_does_not_compose: 'Cumino non parte: un’estensione non si compone.',
+        an_extension_does_not_compose: 'Cumino non parte: un’estensione ha un problema.',
         /** Each case of a composition fault (EXT-4), by the name of the extension in its manifest [Q, A, 22 Nov 2026]. */
         the_composition_faults: {
-            the_manifest_does_not_parse: (name) => `«${name}»: il suo manifesto non si legge.`,
+            the_manifest_does_not_parse: (name) => `«${name}»: Cumino non riesce a leggere cosa dichiara di fare.`,
             a_boundary_major_not_spoken: (name) => `«${name}»: è fatta per una versione di Cumino diversa da questa.`,
             a_name_not_unique: (name) => `«${name}»: c’è già un’estensione con questo nome.`,
             a_port_not_offered: (name) => `«${name}»: chiede a Cumino qualcosa che Cumino non dà alle estensioni.`,
@@ -30,7 +30,7 @@ export const texts = {
             a_surface_with_no_leaves_at_its_version: (name) => `«${name}»: dichiara una versione in cui non fa niente.`,
             a_json_schema_not_read: (name) => `«${name}»: Cumino non riesce a leggere cosa chiede o cosa risponde.`,
             an_action_on_no_leaf_of_self: (name) => `«${name}»: un suo pulsante non porta a niente.`,
-            a_ready_that_differs: (name) => `«${name}»: appena partita, si presenta diversa dal suo manifesto.`,
+            a_ready_that_differs: (name) => `«${name}»: appena partita, si presenta diversa da come si era dichiarata.`,
         },
         why: 'Perché',
         // The data of an older test release (WEB-8), the screens' words, once.
@@ -40,12 +40,14 @@ export const texts = {
     the_storage: {
         /** The title of the flaw told (WEB-11), a word of C's [Q, C, 24 Nov 2026]. */
         title: 'I dati sul telefono',
-        best_effort: 'Il browser può cancellare i dati di Cumino se il telefono resta senza spazio.',
-        not_told: 'Il browser non dice se terrà i dati di Cumino.',
+        // Told once, closed by her, then kept in «Informazioni» (UX-R11) [Q, C, provisional: A to confirm, 14 Dec 2026].
+        best_effort: 'I tuoi contatti e i tuoi messaggi stanno solo su questo telefono, e il browser può cancellarli se resta senza spazio. Per tenerli al sicuro, installa Cumino dal menu del browser.',
+        not_told: 'I tuoi contatti e i tuoi messaggi stanno solo su questo telefono, e il browser non dice se li terrà. Per tenerli al sicuro, installa Cumino dal menu del browser.',
+        understood: 'Ho capito',
     },
     update: {
         available: 'C’è una versione nuova di Cumino.',
-        whatChanges: 'Se aggiorni, Cumino si chiude e si riapre con la versione nuova. Un’estensione con un manifesto nuovo si ferma finché non lo accetti.',
+        whatChanges: 'Se aggiorni, Cumino si chiude e si riapre con la versione nuova. Se un’estensione chiede permessi nuovi, Cumino te li mostra prima.',
         apply: 'Aggiorna',
         later: 'Più tardi',
     },

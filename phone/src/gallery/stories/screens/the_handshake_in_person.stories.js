@@ -10,7 +10,7 @@ const words = texts.screens;
 const in_person = words.the_handshake_in_person;
 // The ids a story draws, in order: her ticket's activity G1, its bond G2, then each scan or activity after.
 const bond = 'G2';
-const opens_the_handshake = (hand) => opens_from_her_contacts(hand, words.my_contacts.the_entries.the_handshake_in_person, in_person.title);
+const opens_the_handshake = (hand) => opens_from_her_contacts(hand, words.my_contacts.the_ways.the_handshake_in_person.name, in_person.title);
 /** Her ticket is ready and the camera is on, the QR shown. */
 const the_camera_is_on = async (hand) => {
     await opens_the_handshake(hand);

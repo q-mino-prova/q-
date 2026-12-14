@@ -138,13 +138,43 @@ const the_purpose_of = (purpose) => {
 };
 /** A face of hers, as the screens show it. */
 const a_face_seen = (face) => ui_value.a_face_seen.parse({ face: face.face_id, name: face.name });
-/** A contact in her list, as the screens show it. */
-const a_contact_seen = (bond) => ui_value.a_contact_seen.parse({
+/**
+ * A contact in her list, as the screens show it: with when they shook hands
+ * (its card's, none if it is removed meanwhile) and when her node last sent
+ * a request of an extension on it (UX-R2), none before the first.
+ */
+const a_contact_seen = (bond, handshake_at, last_activity_at) => ui_value.a_contact_seen.parse({
     bond: bond.bond_id,
     name: bond.name,
     introduced_as: bond.their_face.introduced_as,
     confirmation: the_confirmation_of(bond.confirmation),
+    ...(handshake_at === undefined ? {} : { handshake_at }),
+    ...(last_activity_at === undefined ? {} : { last_activity_at }),
 });
+/** The path of the fact the post office records when a request is sent (PST-5). */
+const a_request_has_been_sent = 'post/requests/fact/a_request_has_been_sent';
+/**
+ * What the home reads of a request sent, in the fact as the log keeps it
+ * (PST-5): the face that signs it and the key of the face it goes to,
+ * which name its bond; when it declares it left; and whose it is, an
+ * extension's or the kernel's own (a question of the extensions in common
+ * is no activity of hers). Parsed, never trusted: a fact of another form
+ * tells the home nothing.
+ */
+const a_request_sent = z.object({
+    sent_request: z.object({
+        deposit: z.object({
+            face_id: z.string(),
+            their_key: z.string(),
+            letter: z.object({
+                declared_at: zz.date_time,
+                invokes: z.object({ of: z.string() }),
+            }),
+        }),
+    }),
+});
+/** What names the bond of a request: the face of hers that signs it, and the key of the face it goes to. */
+const the_two_faces = (mine, their_key) => `${mine} ${their_key}`;
 /** A contact's card, as the screens show it. */
 const a_contact_card = (bond) => ui_value.a_contact_card.parse({
     bond: bond.bond_id,
@@ -185,7 +215,40 @@ export const her_node_over = (wiring) => {
             fingerprint: zz.fingerprint_of({ path, input }),
         };
     };
-    const her_contacts = async () => (await the_entries_of_self(self_usecase.my_bonds[zz.$UseCase].entry, wiring.self('my_bonds', {}))).map(a_contact_seen);
+    /**
+     * When her node last sent a request of an extension, by the two faces of
+     * its bond (UX-R2): read from the facts the log tells while her node is
+     * followed (`when_it_changes`), those recorded before included. The
+     * kernel's post office records what it sends with its time (PST-5); what
+     * it serves leaves no fact of the kernel's, so what arrived is not here
+     * (the row's hour tells it, `ui`'s `the_hour_of_a_row`).
+     * [Q, C, high impact: A to discuss, 14 Dec 2026]
+     */
+    const the_last_request_sent = new Map();
+    const a_fact_is_told = (fact) => {
+        for (const part of fact.parts) {
+            if (part.path !== a_request_has_been_sent)
+                continue;
+            const sent = a_request_sent.safeParse(part.payload);
+            if (!sent.success)
+                continue;
+            const { face_id, their_key, letter } = sent.data.sent_request.deposit;
+            if (letter.invokes.of !== 'an_extension')
+                continue;
+            const faces = the_two_faces(face_id, their_key);
+            const before = the_last_request_sent.get(faces);
+            // Instants of one form (`date_time`: UTC, to the millisecond): their order is their texts'.
+            if (before === undefined || before < letter.declared_at)
+                the_last_request_sent.set(faces, letter.declared_at);
+        }
+    };
+    const her_contacts = async () => {
+        const bonds = await the_entries_of_self(self_usecase.my_bonds[zz.$UseCase].entry, wiring.self('my_bonds', {}));
+        return Promise.all(bonds.map(async (bond) => {
+            const [card] = await the_entries_of_self(self_usecase.a_bond[zz.$UseCase].entry, wiring.self('a_bond', { bond_id: bond.bond_id }));
+            return a_contact_seen(bond, card?.handshake.at, the_last_request_sent.get(the_two_faces(bond.my_face_id, bond.their_face.key)));
+        }));
+    };
     const offered_to = async (bond) => what_is_offered(await the_entries_of_self(self_usecase.the_extensions_offered_to_a_bond[zz.$UseCase].entry, wiring.self('the_extensions_offered_to_a_bond', { bond_id: bond })));
     const her_ticket = async (bond) => {
         const [ready] = await the_entries_of_self(self_usecase.my_ticket[zz.$UseCase].entry, wiring.self('my_ticket', { bond_id: bond }));
@@ -273,9 +336,13 @@ export const her_node_over = (wiring) => {
                         told();
                         return;
                     case 'caught_up':
+                        // What was recorded before is read: the screens read her node again, once (the home's order).
+                        if (!caught_up)
+                            told();
                         caught_up = true;
                         break;
                     case 'fact':
+                        a_fact_is_told(woke.value.fact);
                         if (caught_up)
                             told();
                         break;

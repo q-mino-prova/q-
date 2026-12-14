@@ -21,11 +21,14 @@ export const carla_s_card = ui_value.a_contact_card.parse({
     handshake: { way: 'at_a_distance', at: ten_in_rome },
     their_relays: [],
 });
-const seen = (card) => ({
+/** A contact as her list shows it: when they shook hands, and (as her node tells it) when she last sent a request on the bond, if she did. */
+export const seen = (card, last_activity_at) => ({
     bond: card.bond,
     name: card.name,
     introduced_as: card.introduced_as,
     confirmation: card.confirmation,
+    handshake_at: card.handshake.at,
+    ...(last_activity_at === undefined ? {} : { last_activity_at }),
 });
 /** The manifest of ping pong: its action `ping` on a bond, and the points a story adds. */
 export const the_manifest = (version, more = []) => user_value.a_manifest.parse({
@@ -73,8 +76,22 @@ export const the_draft_of_carla = {
 /** She opens a contact from her contacts, by its name, and waits for its card. */
 export const opens_the_contact = async (hand, name) => {
     await hand.until_it_says(name);
-    hand.taps(name);
-    await hand.until(() => hand.shown().querySelector('h2')?.textContent === name);
+    // By her face: a row that holds an extension's slot has no title to tap.
+    hand.taps_the_face_of(name);
+    await hand.until(() => hand.shown().querySelector('h1')?.textContent === name);
+};
+/** She opens what happened by the bell of her contacts' bar. */
+export const opens_what_happened = async (hand) => {
+    await hand.until(() => hand.shown().querySelector('[data-part="what-happened"] button') !== null);
+    hand.shown().querySelector('[data-part="what-happened"] button')?.click();
+    await hand.until_it_says(words.what_happened.title);
+};
+/** She asks for a new contact and takes a way of the sheet, by its name. */
+export const takes_a_way = async (hand, way) => {
+    await hand.until(() => [...hand.shown().querySelectorAll('button')].some((one) => one.textContent.trim() === words.my_contacts.a_new_contact));
+    hand.taps(words.my_contacts.a_new_contact);
+    await hand.until(() => hand.shown().querySelector('dialog.sheet') !== null);
+    hand.taps(way);
 };
 /** She opens the menu of her contacts, then an entry of it. */
 export const opens_an_entry = async (hand, entry) => {
@@ -88,7 +105,7 @@ export const opens_the_extension = async (hand, name) => {
     await opens_an_entry(hand, words.my_contacts.the_entries.the_extensions);
     await hand.until_it_says(name);
     hand.taps(name);
-    await hand.until(() => hand.shown().querySelector('h2')?.textContent === name);
+    await hand.until(() => hand.shown().querySelector('h1')?.textContent === name);
 };
 /** An activity of the kernel told as done. */
 export const said = (event) => ({ event, payload: {} });

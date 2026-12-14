@@ -7,6 +7,8 @@
 // (`pnpm --filter @q-mino/messaging words`), the one form the kernel reads.
 export const words = {
     name: 'Messaggi',
+    // [Q, C, provisional: A to confirm, 14 Dec 2026] (UX-R18, UX-R9)
+    what_it_is_for: 'Scrivi ai tuoi contatti e leggi cosa ti scrivono.',
     actions: {},
     // The slot on a row of her contacts (MSG-15, part M4): the same part, the same word.
     slots: { the_chat: 'Chat', the_chat_in_my_contacts: 'Chat' },

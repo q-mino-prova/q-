@@ -8,7 +8,7 @@ import { anna, anna_s_ticket_for, opens_from_her_contacts } from "./fixtures_b.j
 const words = texts.screens;
 const at_a_distance = words.the_handshake_at_a_distance;
 // The ids a story draws, in order: the activity G1, its bond G2, then G3 and G4 for a second link.
-const opens_the_screen = (hand) => opens_from_her_contacts(hand, words.my_contacts.the_entries.the_handshake_at_a_distance, at_a_distance.title);
+const opens_the_screen = (hand) => opens_from_her_contacts(hand, words.my_contacts.the_ways.the_handshake_at_a_distance.name, at_a_distance.title);
 /** She makes a link: its ticket asked for. */
 const makes_a_link = async (hand) => {
     await opens_the_screen(hand);

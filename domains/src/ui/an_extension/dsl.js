@@ -4,10 +4,10 @@
 // letter of its again, or puts it aside. Each once at a time for what it is
 // for (UI-3).
 import { _ui } from "./_scope_dsl.js";
-/** The screen at its start, for an extension. */
-export const at_the_start = (extension) => ({
+/** The screen at its start, for an extension: its notice closed, or open already when she took the home's proposal to turn it on (UX-R9). */
+export const at_the_start = (extension, the_notice = 'closed') => ({
     extension,
-    the_notice: 'closed',
+    the_notice,
     asked: [],
 });
 const the_same_purpose = (one, other) => JSON.stringify(one) === JSON.stringify(other);

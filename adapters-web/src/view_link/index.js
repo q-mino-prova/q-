@@ -47,6 +47,8 @@ export const the_fragment_of_a_view = (words) => (screen) => {
             return of(words.the_server);
         case 'the_theme':
             return of(words.the_theme);
+        case 'the_information':
+            return of(words.the_information);
         case 'the_introduction':
             return of(words.the_introduction);
     }
@@ -85,6 +87,8 @@ const the_screen_named = (words, segments) => {
                 return { screen: 'the_server' };
             case words.the_theme:
                 return { screen: 'the_theme' };
+            case words.the_information:
+                return { screen: 'the_information' };
             case words.the_introduction:
                 return { screen: 'the_introduction', read: 'again' };
             default:
@@ -161,6 +165,7 @@ export const the_way_to_a_view = (screen) => {
         case 'what_happened':
         case 'the_server':
         case 'the_theme':
+        case 'the_information':
         case 'the_introduction':
             return [home, screen];
     }

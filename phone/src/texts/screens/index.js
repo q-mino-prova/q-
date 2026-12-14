@@ -9,6 +9,7 @@ import { the_extensions } from "./the_extensions.js";
 import { the_first_face } from "./the_first_face.js";
 import { the_handshake_at_a_distance } from "./the_handshake_at_a_distance.js";
 import { the_handshake_in_person } from "./the_handshake_in_person.js";
+import { the_information } from "./the_information.js";
 import { the_introduction } from "./the_introduction.js";
 import { the_server } from "./the_server.js";
 import { the_theme } from "./the_theme.js";
@@ -31,6 +32,7 @@ export const screens = {
     what_happened,
     the_server,
     the_theme,
+    the_information,
     the_introduction,
     views,
     extensions,

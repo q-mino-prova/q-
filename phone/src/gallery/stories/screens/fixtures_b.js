@@ -32,10 +32,13 @@ export const anna_s_ticket_for = (bond) => ({
 });
 /** Until the screen shown is in this case (its `data-state`). */
 export const until_it_shows = (hand, state) => hand.until(() => hand.shown().dataset['state'] === state);
-/** From her contacts, she opens a screen by its entry's words. */
-export const opens_from_her_contacts = async (hand, entry, the_title) => {
-    await hand.until_it_says(texts.screens.my_contacts.title);
-    hand.taps(entry);
+/** From her contacts, she asks for a new contact and takes a way of the sheet, by its name, to the screen with this title. */
+export const opens_from_her_contacts = async (hand, way, the_title) => {
+    const the_new_contact = texts.screens.my_contacts.a_new_contact;
+    await hand.until(() => [...hand.shown().querySelectorAll('button')].some((one) => one.textContent.trim() === the_new_contact));
+    hand.taps(the_new_contact);
+    await hand.until(() => hand.shown().querySelector('dialog.sheet') !== null);
+    hand.taps(way);
     await hand.until(() => hand.shown().querySelector('header h1')?.textContent === the_title);
 };
 /** Her ticket for the bond comes to be ready: its QR is shown. */

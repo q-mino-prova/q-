@@ -8,7 +8,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "preact/jsx-ru
 import { computed } from '@preact/signals';
 import * as an_invitation from '@q-mino/domains/ui/an_invitation/_dsl.ts';
 import { useEffect } from 'preact/hooks';
-import { Field, Gesture, Notice, Screen } from "../design/index.js";
+import { Face, Field, Gesture, Notice, Screen } from "../design/index.js";
 import { a_screen, kept, what_it_is_given } from "./a_screen.js";
 import { Back, the_kind_of_an_end } from "./parts.js";
 import { the_app, the_words_of_an_end, what_it_asked_now } from "./the_app.js";
@@ -66,20 +66,26 @@ export const AnInvitation = (props) => {
         ? undefined
         : an_invitation.what_it_shows(state, read.given.model);
     const taps = (does) => ({ does: 'taps', taps: does });
-    return (_jsxs(Screen, { title: props.texts.title, state: shown?.shows, back: _jsx(Back, { onBack: () => {
+    return (_jsxs(Screen, { title: shown !== undefined && 'introduced_as' in shown && shown.introduced_as !== ''
+            ? shown.introduced_as
+            : props.texts.title, state: shown?.shows, back: _jsx(Back, { onBack: () => {
                 screen.happens({ happens: 'she_goes_back' });
             } }), children: [shown?.shows === 'not_an_invitation' && (_jsx(Notice, { kind: "information", children: props.texts.not_an_invitation })), shown?.shows === 'the_invitation' && (_jsxs("form", { onSubmit: (event) => {
                     event.preventDefault();
                     accepts();
-                }, children: [_jsx("p", { children: props.texts.wants_to_shake_your_hand(shown.introduced_as) }), _jsx("p", { children: props.texts.if_you_accept }), _jsx(Field, { label: props.texts.the_name_you_give, name: "name", holds: {
+                }, children: [_jsx("div", { "data-part": "who", children: _jsx(Face, { name: shown.introduced_as, of: shown.introduced_as, size: "large" }) }), _jsx("p", { children: props.texts.wants_to_shake_your_hand(shown.introduced_as) }), _jsx("p", { children: props.texts.if_you_accept }), _jsx(Field, { label: props.texts.the_name_you_give, name: "name", holds: {
                             holds: 'the_screens',
                             value: shown.name,
                             types: (name) => {
                                 screen.happens({ happens: 'she_types_the_name', name });
                             },
-                        } }), _jsxs("div", { "data-part": "gestures", children: [_jsx(Gesture, { kind: "primary", label: props.texts.accept, off: shown.the_button !== 'on', does: { does: 'submits' } }), _jsx(Gesture, { kind: "secondary", label: props.texts.decline, does: taps(() => {
+                        } }), _jsxs("div", { "data-part": "gestures", children: [_jsx(Gesture, { kind: "primary", label: props.texts.accept, off: shown.the_button !== 'on', does: { does: 'submits' } }), _jsx(Gesture, { kind: "quiet", label: props.texts.decline, does: taps(() => {
                                     screen.happens({ happens: 'she_declines' });
-                                }) })] })] })), shown?.shows === 'on_its_way' && (_jsxs(_Fragment, { children: [_jsx(Notice, { kind: "waiting", children: props.texts.on_its_way(shown.introduced_as) }), _jsx("p", { children: props.texts.it_waits_offline })] })), shown?.shows === 'bonded' && (_jsx(Notice, { kind: "done", children: shown.already
-                    ? props.texts.bonded_already(shown.introduced_as)
-                    : props.texts.bonded(shown.introduced_as) })), shown?.shows === 'the_invitation_no_longer_holds' && (_jsxs(_Fragment, { children: [_jsx(Notice, { kind: "fault", children: props.texts.no_longer_holds(shown.introduced_as) }), _jsx(Notice, { kind: the_kind_of_an_end(shown.how), children: the_words_of_an_end(app.common, shown.how) })] }))] }));
+                                }) })] })] })), shown?.shows === 'on_its_way' && (_jsxs(_Fragment, { children: [_jsx(Notice, { kind: "waiting", children: props.texts.on_its_way(shown.introduced_as) }), _jsx("p", { children: props.texts.it_waits_offline })] })), shown?.shows === 'bonded' && (_jsxs(_Fragment, { children: [_jsx(Notice, { kind: "done", title: shown.already
+                            ? props.texts.bonded_already(shown.introduced_as)
+                            : props.texts.bonded(shown.introduced_as), children: shown.already ? '' : props.texts.at_a_distance }), _jsxs("div", { "data-part": "gestures", children: [shown.bond !== undefined && (_jsx(Gesture, { kind: "primary", label: props.texts.open_the_contact, does: taps(() => {
+                                    screen.happens({ happens: 'she_opens_the_contact' });
+                                }) })), _jsx(Gesture, { kind: shown.bond === undefined ? 'primary' : 'quiet', label: props.texts.to_my_contacts, does: taps(() => {
+                                    screen.happens({ happens: 'she_goes_to_her_contacts' });
+                                }) })] })] })), shown?.shows === 'the_invitation_no_longer_holds' && (_jsxs(_Fragment, { children: [_jsx(Notice, { kind: "fault", children: props.texts.no_longer_holds(shown.introduced_as) }), _jsx(Notice, { kind: the_kind_of_an_end(shown.how), children: the_words_of_an_end(app.common, shown.how) })] }))] }));
 };

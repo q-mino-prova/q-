@@ -43,6 +43,20 @@ export const TheCourse = (props) => {
             return (_jsx(Notice, { kind: the_kind_of_an_end(props.course.how), children: the_words_of_an_end(app.common, props.course.how) }));
     }
 };
+/**
+ * The end of what a screen asked, told only where it must be (UX-R23): an
+ * end that went well is told by the screen's new state (a name changed, a
+ * switch turned), and a wait by its gesture; what did not go so stays told,
+ * as `TheCourse` tells it. [Q, C, 14 Dec 2026]
+ */
+export const TheEndToTell = (props) => {
+    const course = props.course;
+    if (course.course !== 'ended')
+        return null;
+    if (course.how.ended === 'done' || course.how.ended === 'done_already')
+        return null;
+    return _jsx(TheCourse, { course: course });
+};
 /** The gesture back. */
 export const Back = (props) => {
     const app = the_app();
@@ -109,5 +123,5 @@ export const ThePoints = (props) => {
  */
 export const TheFlawsOfTheNostrRelays = () => {
     const app = the_app();
-    return (_jsx(Flaw, { title: app.common.what_the_nostr_relays_do_not_guarantee, children: _jsx("ul", { "data-part": "the_flaws_of_the_nostr_relays", children: app.common.the_flaws_of_the_nostr_relays.map((flaw) => (_jsx("li", { children: flaw }, flaw))) }) }));
+    return (_jsx(Flaw, { title: app.common.what_the_nostr_relays_do_not_guarantee, folded: true, children: _jsx("ul", { "data-part": "the_flaws_of_the_nostr_relays", children: app.common.the_flaws_of_the_nostr_relays.map((flaw) => (_jsx("li", { children: flaw }, flaw))) }) }));
 };
