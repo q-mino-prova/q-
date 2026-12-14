@@ -23,7 +23,7 @@ export const TheExtensions = (props) => {
     return (_jsx(Screen, { title: props.texts.title, back: _jsx(Back, { onBack: () => {
                 screen.happens({ happens: 'she_goes_back' });
             } }), children: it !== undefined &&
-            (it.extensions.length > 0 ? (_jsx(List, { label: props.texts.title, children: it.extensions.map((one) => (_jsx(Row, { glyph: "puzzle", title: the_word_or_its_fault(app.common, app.words(one.extension)?.name, one.extension), detail: _jsxs(_Fragment, { children: [app.words(one.extension)?.what_it_is_for !== undefined && (_jsx("span", { children: app.words(one.extension)?.what_it_is_for })), _jsx("span", { "data-part": "the-extension", "data-state": one.is, children: props.texts.is[one.is] })] }), opens: () => {
+            (it.extensions.length > 0 ? (_jsx(List, { label: props.texts.title, children: it.extensions.map((one) => (_jsx(Row, { glyph: "puzzle", title: the_word_or_its_fault(app.common, app.words(one.extension)?.name, one.extension), detail: _jsxs(_Fragment, { children: [app.words(one.extension)?.what_it_is_for !== undefined && (_jsx("span", { children: app.words(one.extension)?.what_it_is_for })), _jsx("span", { "data-part": "its-state", "data-state": one.is, children: props.texts.is[one.is] })] }), opens: () => {
                         screen.happens({
                             happens: 'she_opens_an_extension',
                             extension: one.extension,
