@@ -1,11 +1,12 @@
 // The files of stories the gallery shows (WEB-28), in its order: the
-// tokens, then each component of the design (WEB-27), then each screen
-// (WEB-29).
+// tokens, the identity (PWA-7), then each component of the design (WEB-27),
+// then each screen (WEB-29).
 import { the_file_of } from "./a_story.js";
 import * as field from "./stories/field.stories.js";
 import * as flaw from "./stories/flaw.stories.js";
 import * as gesture from "./stories/gesture.stories.js";
 import * as icon from "./stories/icon.stories.js";
+import * as identity from "./stories/identity.stories.js";
 import * as list from "./stories/list.stories.js";
 import * as notice from "./stories/notice.stories.js";
 import * as screen from "./stories/screen.stories.js";
@@ -55,6 +56,7 @@ const the_screens = [
 ];
 export const the_files = [
     tokens,
+    identity,
     icon,
     gesture,
     notice,

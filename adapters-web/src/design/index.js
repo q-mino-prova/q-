@@ -11,6 +11,7 @@ export { Gesture } from "./gesture.js";
 export { the_glyphs } from "./glyphs.js";
 export { Icon } from "./icon.js";
 export { List, Row } from "./list.js";
+export { Logo, Logotype, Signature } from "./logo.js";
 export { Mark } from "./mark.js";
 export { Menu } from "./menu.js";
 export { Notice } from "./notice.js";
