@@ -17,7 +17,7 @@
 // of an extension's manifest stops the start. The durable consumers are
 // given wired, not started, each a function to start: the node runs them,
 // a story starts those it needs.
-import { a_hosted_extension, bonds_ports_on_the_node_s_database, extensions_ports_on_the_node_s_database, post_ports_on_the_node_s_database, seals_ports_on_the_node_s_database, user_ports_on_the_node_s_database, in_process, compose_an_extension, the_acquaintances, the_calling_off, the_collector, the_delivery_of_an_activity, the_delivery_of_my_introduction, the_delivery_of_the_extensions_in_common, the_extensions_follow_the_office, the_kernels_entry, the_kernels_offer, the_kernels_port_of_requests, the_kernels_reads, the_letters_an_extension_holds, the_manifest_to_accept, the_name_of_a_letter, the_partition_of, the_port_of_requests, the_ticket_shown, } from '@q-mino/adapters-common';
+import { a_hosted_extension, bonds_ports_on_the_node_s_database, extensions_ports_on_the_node_s_database, post_ports_on_the_node_s_database, seals_ports_on_the_node_s_database, user_ports_on_the_node_s_database, in_process, compose_an_extension, the_acquaintances, the_calling_off, the_collector, the_delivery_of_an_activity, the_confirmation_by_a_letter, the_delivery_of_my_introduction, the_delivery_of_the_extensions_in_common, the_extensions_follow_the_office, the_kernels_entry, the_kernels_offer, the_kernels_port_of_requests, the_kernels_reads, the_letters_an_extension_holds, the_manifest_to_accept, the_name_of_a_letter, the_partition_of, the_port_of_requests, the_ticket_shown, } from '@q-mino/adapters-common';
 import * as boundary from '@q-mino/boundary';
 import { registry as acquaintances_registry } from '@q-mino/domains/auth/acquaintances/_registry.ts';
 import { the_bond_of_a_face_at_my_mailbox, the_extensions_offered_to_the_bond_of_a_key, the_ticket_a_face_presents_at_my_mailbox, } from '@q-mino/domains/auth/acquaintances/_lookup.ts';
@@ -571,6 +571,14 @@ const a_phone_wired = (kept, release = {}) => async (world) => {
             the_bond_to_answer_on,
             machine_of,
             trace,
+            a_letter_of_theirs_came: the_confirmation_by_a_letter({
+                clock,
+                address_book: {
+                    the_bond_at_my_mailbox: address_book.the_bond_at_my_mailbox,
+                    a_bond: address_book.a_bond,
+                    note_a_letter_of_theirs: address_book.note_a_letter_of_theirs,
+                },
+            }),
         });
         return {
             office,

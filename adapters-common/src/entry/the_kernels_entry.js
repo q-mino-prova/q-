@@ -93,7 +93,11 @@ const the_personas_caller = (caller, came_to) => caller.is === 'a_face'
  *    deposited once under the operation of PST-11; not sealed or refused,
  *    traced (`a_response_not_deposited`): the asker's sending again asks
  *    again (PST-6); the relay out of reach, thrown (`TheRelayIsOutOfReach`,
- *    MSG-14): the collector hands the request again at its next pass.
+ *    MSG-14): the collector hands the request again at its next pass;
+ * 5. a letter of a face, a response taken or a request served (answered,
+ *    silenced or not), told to the address book (BND-5): the bond it came
+ *    on confirmed, while its confirmation is awaited. After the letter, so
+ *    that an introduction confirms its bond itself (BND-10).
  * A fault of a port, the kernel's trees included, throws.
  */
 export const the_kernels_entry = (wiring) => {
@@ -306,11 +310,19 @@ export const the_kernels_entry = (wiring) => {
         const { letter, caller, machine } = opened;
         if (letter.is === 'a_response') {
             await a_response_came(letter, caller);
-            return;
         }
-        const asked = { request: letter, caller, came_to: collected.came_to, machine };
-        const answer = await a_request_came(asked);
-        if (answer !== undefined)
-            await answered_on_the_bond(asked, answer);
+        else {
+            const asked = { request: letter, caller, came_to: collected.came_to, machine };
+            const answer = await a_request_came(asked);
+            if (answer !== undefined)
+                await answered_on_the_bond(asked, answer);
+        }
+        // 5. BND-5: a letter of theirs on the bond, taken or served, whatever it says, tells they have me.
+        if (caller.is === 'a_face')
+            await wiring.a_letter_of_theirs_came({
+                letter: letter.identity,
+                face: caller.key,
+                mailbox: collected.came_to,
+            });
     };
 };

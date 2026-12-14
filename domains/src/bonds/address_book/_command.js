@@ -184,7 +184,10 @@ export const open_their_ticket_input = command.open_their_ticket.input;
  */
 export const my_ticket_is_ready_with_its_secret = command.my_ticket_is_ready_with_its_secret;
 /**
- * I opened their ticket first, with this face of theirs, and the secret given is my ticket's: they have me now.
+ * I opened their ticket first, with this face of theirs, their introduction
+ * still to come, and the secret given is my ticket's. A letter of theirs
+ * may have come before it and confirmed the bond (BND-5): in the crossed
+ * QR their answer to my introduction comes before theirs.
  *
  * @see {@link command.i_opened_their_ticket_first}
  */
@@ -203,7 +206,7 @@ export const i_opened_their_ticket_first_within_the_window_of_a_crossing = comma
  */
 export const i_opened_their_ticket_first_outside_the_window_of_a_crossing = command.i_opened_their_ticket_first_outside_the_window_of_a_crossing;
 /**
- * The bond is kept with this face of theirs, and they have me already.
+ * The bond is kept with this face of theirs, and their introduction came already.
  *
  * @see {@link command.their_introduction_came_already}
  */
@@ -229,3 +232,33 @@ export const accept_their_introduction = command.accept_their_introduction;
  * @see {@link command.accept_their_introduction}
  */
 export const accept_their_introduction_input = command.accept_their_introduction.input;
+/**
+ * The bond is kept with this face of theirs, and they have me: the confirmation came already.
+ *
+ * @see {@link command.they_have_me_already}
+ */
+export const they_have_me_already = command.they_have_me_already;
+/**
+ * The bond is kept with this face of theirs, and the confirmation is awaited: no letter of theirs came yet.
+ *
+ * @see {@link command.no_letter_of_theirs_came_yet}
+ */
+export const no_letter_of_theirs_came_yet = command.no_letter_of_theirs_came_yet;
+/**
+ * Bruno writes to Anna on their bond (BND-5): his node answered her
+ * introduction, pinged her, wrote her a message. Anna opened Bruno's link,
+ * and Bruno introduces himself to no one: his letter, signed by his face at
+ * her mailbox of the bond, says he has her, and the confirmation is
+ * received, with when her node took it. The kernel's entry notes it at a
+ * letter of his while the confirmation is awaited, and not after: no fact
+ * at every letter. Come again, it changes nothing (DOM-6).
+ *
+ * @see {@link command.note_a_letter_of_theirs}
+ */
+export const note_a_letter_of_theirs = command.note_a_letter_of_theirs;
+/**
+ * The input of `note_a_letter_of_theirs`, declared inline.
+ *
+ * @see {@link command.note_a_letter_of_theirs}
+ */
+export const note_a_letter_of_theirs_input = command.note_a_letter_of_theirs.input;

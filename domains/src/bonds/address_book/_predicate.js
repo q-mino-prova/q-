@@ -92,6 +92,14 @@ export const my_introduction_is_sent = predicate.my_introduction_is_sent.brand()
  */
 export const the_confirmation_is_received = predicate.the_confirmation_is_received.brand();
 /**
+ * Their introduction came on this bond (BND-10): the bond came of it, or it
+ * came after I opened their ticket. A letter of theirs before it confirms
+ * the bond (BND-5) and leaves it awaited.
+ *
+ * @see {@link predicate.their_introduction_is_received}
+ */
+export const their_introduction_is_received = predicate.their_introduction_is_received.brand();
+/**
  * I opened their ticket on this bond within the window of a crossing of the
  * time their introduction declares (BND-10): the two tickets crossed, in
  * person. The time is theirs, a claim (PER-13).

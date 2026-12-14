@@ -8,8 +8,8 @@
 import * as zz from '@q-mino/domains/library';
 import { registry } from '@q-mino/domains/bonds/address_book/_registry.ts';
 import { bond, face } from '@q-mino/domains/bonds/address_book/_value.ts';
-import { a_bond_is_there, a_face_is_there, my_introduction_is_sent, the_bond_is_kept, the_bond_is_removed, the_confirmation_is_received, the_content_a_ticket_s_secret_signs, the_face_is_being_made, the_face_is_made, i_opened_their_ticket_within_the_window_of_a_crossing_of, their_introduction_is_declared_within_the_window_of_a_crossing_of, the_ticket_has_expired, the_ticket_is_being_prepared, the_ticket_is_ready, my_mailbox_drawn, } from '@q-mino/domains/bonds/address_book/_dsl.ts';
-import { a_bond, accept_their_introduction, keep_the_key_of_a_face, keep_the_mailbox_of_a_ticket, let_a_ticket_expire, make_my_first_face, my_bonds, my_faces, my_ticket, open_their_ticket, prepare_a_ticket, remove_a_bond, rename_a_bond, the_bond_at_my_mailbox, the_mailboxes_i_collect, the_ticket_at_my_mailbox, } from '@q-mino/domains/bonds/address_book/_usecase.ts';
+import { a_bond_is_there, a_face_is_there, my_introduction_is_sent, the_bond_is_kept, the_bond_is_removed, the_confirmation_is_received, their_introduction_is_received, the_content_a_ticket_s_secret_signs, the_face_is_being_made, the_face_is_made, i_opened_their_ticket_within_the_window_of_a_crossing_of, their_introduction_is_declared_within_the_window_of_a_crossing_of, the_ticket_has_expired, the_ticket_is_being_prepared, the_ticket_is_ready, my_mailbox_drawn, } from '@q-mino/domains/bonds/address_book/_dsl.ts';
+import { a_bond, accept_their_introduction, keep_the_key_of_a_face, keep_the_mailbox_of_a_ticket, let_a_ticket_expire, make_my_first_face, my_bonds, my_faces, my_ticket, note_a_letter_of_theirs, open_their_ticket, prepare_a_ticket, remove_a_bond, rename_a_bond, the_bond_at_my_mailbox, the_mailboxes_i_collect, the_ticket_at_my_mailbox, } from '@q-mino/domains/bonds/address_book/_usecase.ts';
 import { the_signature_holds } from '@q-mino/domains/seals/safe/_dsl.ts';
 import { after, algebra, execute, page, read, recorded, selection_operators, } from "./interpreter.js";
 /** An address book that holds nothing yet: a phone before its first start. */
@@ -50,6 +50,7 @@ export const bonds_fragments = (primitives) => ({
     'bonds/address_book/predicate/the_bond_is_with_this_face': (p) => (state) => the_bond(state, p.bond_id)?.their_face?.key === p.key,
     'bonds/address_book/predicate/my_introduction_is_sent': (p) => (state) => my_introduction_is_sent(the_bond(state, p.bond_id)),
     'bonds/address_book/predicate/the_confirmation_is_received': (p) => (state) => the_confirmation_is_received(the_bond(state, p.bond_id)),
+    'bonds/address_book/predicate/their_introduction_is_received': (p) => (state) => their_introduction_is_received(the_bond(state, p.bond_id)),
     'bonds/address_book/predicate/i_opened_their_ticket_within_the_window_of_a_crossing_of': (p) => (state) => i_opened_their_ticket_within_the_window_of_a_crossing_of(p.declared_at)(the_bond(state, p.bond_id)),
     'bonds/address_book/predicate/their_introduction_is_declared_within_the_window_of_a_crossing_of': (p) => (state) => their_introduction_is_declared_within_the_window_of_a_crossing_of(p.now)(the_bond(state, p.bond_id)),
 });
@@ -221,6 +222,8 @@ export const bonds_writes = {
     'bonds/address_book/fact/their_introduction_has_come_in_person': ({ met_bond }) => with_the_bond(met_bond.id, met_bond),
     'bonds/address_book/fact/their_introduction_has_come': ({ confirmed_bond }) => with_the_bond(confirmed_bond.id, confirmed_bond),
     'bonds/address_book/fact/their_introduction_has_come_again': () => nothing,
+    'bonds/address_book/fact/a_letter_of_theirs_has_come': ({ confirmed_bond }) => with_the_bond(confirmed_bond.id, confirmed_bond),
+    'bonds/address_book/fact/a_letter_of_theirs_has_come_again': () => nothing,
 };
 /** The command use cases of `address_book`, whose ports the oracle builds: the user's (`self`, step 13), the node's entry's (`unknown`, step 13), the reactions' and the executor's (PER-21). */
 export const bonds_command_use_cases = {
@@ -233,6 +236,7 @@ export const bonds_command_use_cases = {
     let_a_ticket_expire,
     open_their_ticket,
     accept_their_introduction,
+    note_a_letter_of_theirs,
 };
 /** The oracle's state adapter for the commands of `address_book` (TST-2): fragments, writes, the execution. */
 export const bonds_command_adapter = (cell, primitives) => {
